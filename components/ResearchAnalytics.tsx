@@ -30,35 +30,35 @@ const PRODUCTIVITY_DATA = [
 
 export default function ResearchAnalytics() {
   return (
-    <div className="my-10 rounded-[2px] border border-rule bg-band p-6 sm:p-8">
+    <div className="my-10 rounded-sm border border-rule bg-band p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-rule pb-4">
         <div>
-          <h3 className="font-serif text-xl font-[560] text-ink flex items-center gap-2">
+          <h3 className="font-display text-xl font-semibold text-ink flex items-center gap-2">
             <Activity className="h-5 w-5 text-signal" aria-hidden="true" />
             <span>Research & Publication Velocity</span>
           </h3>
-          <p className="text-[0.8125rem] sm:text-sm text-ink-soft mt-1">
+          <p className="text-sm sm:text-sm text-ink-soft mt-1">
             Tracking output frequency across peer-reviewed papers, thought notes, and code repositories over the past 12 months
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-[0.8125rem] font-sans text-ink-soft">
+        <div className="flex flex-wrap items-center gap-4 text-sm font-sans text-ink-soft">
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-signal inline-block" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-signal inline-block" />
             Publications
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-teal inline-block" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-teal inline-block" />
             Thought Notes
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-[2px] bg-ochre inline-block" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-ochre inline-block" />
             Code & Repos
           </span>
         </div>
       </div>
 
-      <div className="h-72 w-full text-[0.8125rem]">
+      <div className="h-72 w-full text-sm">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={PRODUCTIVITY_DATA} margin={{ top: 10, right: 20, left: -10, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--color-rule)" opacity={0.4} />
@@ -107,17 +107,17 @@ export default function ResearchAnalytics() {
       </div>
 
       <div className="mt-6 pt-4 border-t border-rule grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
-        <div className="rounded-[2px] bg-paper p-3 border border-rule">
-          <span className="block text-[0.8125rem] uppercase font-sans text-ink-soft">Total Publications</span>
-          <span className="font-serif text-xl font-bold text-signal tabular-nums">14</span>
+        <div className="rounded-sm bg-paper p-3 border border-rule">
+          <span className="block text-sm uppercase font-sans text-ink-soft">Total Publications</span>
+          <span className="font-display text-xl font-semibold text-signal tabular-nums">14</span>
         </div>
-        <div className="rounded-[2px] bg-paper p-3 border border-rule">
-          <span className="block text-[0.8125rem] uppercase font-sans text-ink-soft">Thought Notes Published</span>
-          <span className="font-serif text-xl font-bold text-teal tabular-nums">26</span>
+        <div className="rounded-sm bg-paper p-3 border border-rule">
+          <span className="block text-sm uppercase font-sans text-ink-soft">Thought Notes Published</span>
+          <span className="font-display text-xl font-semibold text-teal tabular-nums">26</span>
         </div>
-        <div className="rounded-[2px] bg-paper p-3 border border-rule">
-          <span className="block text-[0.8125rem] uppercase font-sans text-ink-soft">Active Code Repos</span>
-          <span className="font-serif text-xl font-bold text-ochre tabular-nums">315+</span>
+        <div className="rounded-sm bg-paper p-3 border border-rule">
+          <span className="block text-sm uppercase font-sans text-ink-soft">Active Code Repos</span>
+          <span className="font-display text-xl font-semibold text-ochre tabular-nums">315+</span>
         </div>
       </div>
     </div>

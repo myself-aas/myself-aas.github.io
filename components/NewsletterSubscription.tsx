@@ -83,27 +83,27 @@ export default function NewsletterSubscription({
 
   if (variant === 'compact') {
     return (
-      <div className={`rounded-[2px] border border-rule bg-band p-4 ${className}`}>
+      <div className={`rounded-sm border border-rule bg-band p-4 ${className}`}>
         <div className="flex items-center gap-2 text-sm font-semibold text-ink mb-1">
           <Mail className="h-4 w-4 text-signal shrink-0" aria-hidden="true" />
           <span>Newsletter Updates</span>
         </div>
-        <p className="text-[0.8125rem] text-ink-soft mb-3 leading-relaxed">
+        <p className="text-sm text-ink-soft mb-3 leading-relaxed">
           Subscribe for email alerts on new research thoughts.
         </p>
 
         {status === 'success' ? (
-          <div role="status" className="rounded-[2px] bg-signal-wash p-3 text-[0.8125rem] text-signal border border-signal/20 space-y-2">
-            <div className="flex items-center gap-1.5 font-medium">
+          <div role="status" className="rounded-sm bg-signal-wash p-3 text-sm text-signal border border-signal/20 space-y-2">
+            <div className="flex items-center gap-1.5 font-semibold">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
               <span>Subscribed</span>
             </div>
-            <p className="text-[0.8125rem] text-ink-soft leading-tight">{successMessage}</p>
+            <p className="text-sm text-ink-soft leading-tight">{successMessage}</p>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setStatus('idle')}
-              className="h-auto px-0 py-0 text-[0.8125rem] font-semibold text-signal underline hover:bg-transparent hover:text-signal-deep"
+              className="h-auto px-0 py-0 text-sm font-semibold text-signal underline hover:bg-transparent hover:text-signal-deep"
             >
               Subscribe another email
             </Button>
@@ -131,7 +131,7 @@ export default function NewsletterSubscription({
             </Field.Root>
 
             {status === 'error' && (
-              <div role="status" className="flex items-center gap-1 text-[0.8125rem] text-signal">
+              <div role="status" className="flex items-center gap-1 text-sm text-signal">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{errorMessage}</span>
               </div>
@@ -162,14 +162,14 @@ export default function NewsletterSubscription({
   }
 
   return (
-    <div className={`relative overflow-hidden rounded-[2px] border border-rule bg-band p-6 sm:p-8 ${className}`}>
+    <div className={`relative overflow-hidden rounded-sm border border-rule bg-band p-6 sm:p-8 ${className}`}>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-xl space-y-2">
-          <div className="inline-flex items-center gap-2 rounded-[2px] bg-signal-wash px-2.5 py-1 text-[0.8125rem] font-medium text-signal">
+          <div className="inline-flex items-center gap-2 rounded-sm bg-signal-wash px-2.5 py-1 text-sm font-semibold text-signal">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Stay Updated</span>
           </div>
-          <h3 className="font-serif text-xl sm:text-2xl font-[560] text-ink leading-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink leading-tight">
             {title}
           </h3>
           <p className="text-sm leading-relaxed text-ink-soft">
@@ -179,17 +179,17 @@ export default function NewsletterSubscription({
 
         <div className="w-full md:w-80 shrink-0">
           {status === 'success' ? (
-            <div role="status" className="rounded-[2px] bg-signal-wash p-4 text-[0.8125rem] text-signal border border-signal/20 space-y-2">
-              <div className="flex items-center gap-2 font-medium text-sm text-ink">
+            <div role="status" className="rounded-sm bg-signal-wash p-4 text-sm text-signal border border-signal/20 space-y-2">
+              <div className="flex items-center gap-2 font-semibold text-sm text-ink">
                 <CheckCircle2 className="h-5 w-5 text-teal shrink-0" aria-hidden="true" />
                 <span>Subscription Confirmed</span>
               </div>
-              <p className="text-[0.8125rem] text-ink-soft leading-relaxed">{successMessage}</p>
+              <p className="text-sm text-ink-soft leading-relaxed">{successMessage}</p>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setStatus('idle')}
-                className="mt-1 h-auto px-0 py-0 text-[0.8125rem] font-semibold text-signal underline hover:bg-transparent hover:text-signal-deep"
+                className="mt-1 h-auto px-0 py-0 text-sm font-semibold text-signal underline hover:bg-transparent hover:text-signal-deep"
               >
                 Subscribe another email address
               </Button>
@@ -220,7 +220,7 @@ export default function NewsletterSubscription({
               </Field.Root>
 
               {status === 'error' && (
-                <div role="status" className="flex items-start gap-1.5 text-[0.8125rem] text-signal pl-0.5">
+                <div role="status" className="flex items-start gap-1.5 text-sm text-signal pl-0.5">
                   <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{errorMessage}</span>
                 </div>
@@ -245,7 +245,7 @@ export default function NewsletterSubscription({
                 )}
               </Button>
 
-              <p className="text-[0.8125rem] text-ink-soft text-center leading-tight">
+              <p className="text-sm text-ink-soft text-center leading-tight">
                 No spam. Unsubscribe anytime with one click.
               </p>
             </Form>

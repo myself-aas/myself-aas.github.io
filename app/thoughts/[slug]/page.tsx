@@ -70,7 +70,7 @@ export default async function ThoughtPage({ params }: Props) {
         <div className="mb-8">
           <Link
             href="/thoughts"
-            className="inline-flex items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-signal hover:underline"
+            className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-signal hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Back to all thoughts
           </Link>
@@ -78,7 +78,7 @@ export default async function ThoughtPage({ params }: Props) {
 
         {/* Article Header */}
         <header className="mb-10 border-b border-rule pb-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-ink-soft mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft mb-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="flex items-center gap-1">
                 <BookOpen className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
@@ -104,12 +104,12 @@ export default async function ThoughtPage({ params }: Props) {
             <CopyLinkButton />
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-[560] leading-tight text-ink mb-6">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold leading-tight text-ink mb-6">
             {thought.title}
           </h1>
 
           {thought.summary && (
-            <p className="text-base sm:text-lg text-ink-soft leading-relaxed border-l-2 border-signal pl-4 my-4 bg-band/40 py-2 rounded-r-[2px]">
+            <p className="text-[1.0625rem] text-ink-soft leading-[1.47] border-l-2 border-signal pl-4 my-4 bg-band/40 py-2 rounded-r-sm">
               {thought.summary}
             </p>
           )}
@@ -119,7 +119,7 @@ export default async function ThoughtPage({ params }: Props) {
               {thought.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-[2px] bg-band px-2.5 py-1 text-[0.8125rem] font-sans text-ink-soft border border-rule"
+                  className="rounded-sm bg-band px-2.5 py-1 text-sm font-sans text-ink-soft border border-rule"
                 >
                   #{tag}
                 </span>
@@ -135,11 +135,11 @@ export default async function ThoughtPage({ params }: Props) {
         {relatedThoughts.length > 0 && (
           <section className="mt-14 border-t border-rule pt-10">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
-              <h2 className="font-serif text-xl font-[560] text-ink flex items-center gap-2">
+              <h2 className="font-display text-xl font-semibold text-ink flex items-center gap-2">
                 <Sparkles className="h-4.5 w-4.5 text-signal" />
                 <span>Related Thoughts</span>
               </h2>
-              <span className="text-[0.8125rem] text-ink-soft">
+              <span className="text-sm text-ink-soft">
                 Suggested based on matching research tags
               </span>
             </div>
@@ -151,10 +151,10 @@ export default async function ThoughtPage({ params }: Props) {
                   <Link
                     key={related.slug}
                     href={`/thoughts/${related.slug}`}
-                    className="group flex flex-col justify-between rounded-[2px] border border-rule bg-band/40 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal hover:bg-band"
+                    className="group flex flex-col justify-between rounded-sm border border-rule bg-band/40 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal hover:bg-band"
                   >
                     <div>
-                      <div className="flex items-center gap-2 text-[0.8125rem] text-ink-soft mb-2">
+                      <div className="flex items-center gap-2 text-sm text-ink-soft mb-2">
                         <Calendar className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
                         <span>{formatDate(related.date, 'short')}</span>
                         {related.readingTime && (
@@ -167,11 +167,11 @@ export default async function ThoughtPage({ params }: Props) {
                           </>
                         )}
                       </div>
-                      <h3 className="font-serif text-base font-[560] text-ink group-hover:text-signal transition-colors line-clamp-2 mb-2">
+                      <h3 className="font-display text-[1.0625rem] font-semibold text-ink group-hover:text-signal transition-colors line-clamp-2 mb-2">
                         {related.title}
                       </h3>
                       {related.summary && (
-                        <p className="text-[0.8125rem] text-ink-soft line-clamp-2 mb-3 leading-relaxed">
+                        <p className="text-sm text-ink-soft line-clamp-2 mb-3 leading-relaxed">
                           {related.summary}
                         </p>
                       )}
@@ -184,9 +184,9 @@ export default async function ThoughtPage({ params }: Props) {
                           return (
                             <span
                               key={tag}
-                              className={`rounded-[2px] px-2 py-0.5 text-[0.8125rem] font-sans border transition-colors ${
+                              className={`rounded-sm px-2 py-0.5 text-sm font-sans border transition-colors ${
                                 isShared
-                                  ? 'bg-signal/10 text-signal border-signal/30 font-medium'
+                                  ? 'bg-signal/10 text-signal border-signal/30 font-semibold'
                                   : 'bg-band text-ink-soft border-rule'
                               }`}
                             >
@@ -212,12 +212,12 @@ export default async function ThoughtPage({ params }: Props) {
             {prevThought ? (
               <Link
                 href={`/thoughts/${prevThought.slug}`}
-                className="group flex flex-col rounded-[2px] border border-rule bg-band p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
+                className="group flex flex-col rounded-sm border border-rule bg-band p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
               >
-                <span className="text-[0.8125rem] font-sans uppercase tracking-wider text-ink-soft mb-1">
+                <span className="text-sm font-sans uppercase tracking-wider text-ink-soft mb-1">
                   Previous Thought
                 </span>
-                <span className="font-serif text-sm font-[560] text-ink group-hover:text-signal transition-colors line-clamp-1">
+                <span className="font-display text-sm font-semibold text-ink group-hover:text-signal transition-colors line-clamp-1">
                   {prevThought.title}
                 </span>
               </Link>
@@ -226,12 +226,12 @@ export default async function ThoughtPage({ params }: Props) {
             {nextThought ? (
               <Link
                 href={`/thoughts/${nextThought.slug}`}
-                className="group flex flex-col sm:items-end text-left sm:text-right rounded-[2px] border border-rule bg-band p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
+                className="group flex flex-col sm:items-end text-left sm:text-right rounded-sm border border-rule bg-band p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
               >
-                <span className="text-[0.8125rem] font-sans uppercase tracking-wider text-ink-soft mb-1">
+                <span className="text-sm font-sans uppercase tracking-wider text-ink-soft mb-1">
                   Next Thought
                 </span>
-                <span className="font-serif text-sm font-[560] text-ink group-hover:text-signal transition-colors line-clamp-1">
+                <span className="font-display text-sm font-semibold text-ink group-hover:text-signal transition-colors line-clamp-1">
                   {nextThought.title}
                 </span>
               </Link>
@@ -241,7 +241,7 @@ export default async function ThoughtPage({ params }: Props) {
           <div className="mt-8 text-center">
             <Link
               href="/thoughts"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-rule bg-band px-4 py-2 text-[0.8125rem] font-sans font-medium text-ink hover:border-signal hover:text-signal transition-colors"
+              className="inline-flex items-center gap-2 rounded-sm border border-rule bg-band px-4 py-2 text-sm font-sans font-semibold text-ink hover:border-signal hover:text-signal transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Back to all thoughts
             </Link>

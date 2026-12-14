@@ -38,7 +38,7 @@ interface MarkdownChartProps {
   jsonString: string;
 }
 
-const DEFAULT_COLORS = ['#c96442', '#9c87f5', '#b05730', '#83827d', '#3d3929', '#d97757'];
+const DEFAULT_COLORS = ['#0066cc', '#2997ff', '#7a7a7a', '#ff9500', '#34c759', '#0055b3'];
 
 function parseConfig(jsonString: string): ChartConfig | null {
   try {
@@ -58,7 +58,7 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
 
   if (!config || !config.data || config.data.length === 0) {
     return (
-      <div className="my-4 rounded-[14px] border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-500">
+      <div className="my-4 rounded-[18px] border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-500">
         Unable to parse chart data configuration.
       </div>
     );
@@ -77,7 +77,7 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
         }));
 
   return (
-    <div className="my-8 rounded-[18px] border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-7 shadow-xs">
+    <div className="my-8 rounded-[18px] border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-7">
       {(title || subtitle) && (
         <div className="mb-5 border-b border-[var(--color-border)] pb-3.5">
           {title && (
@@ -87,7 +87,7 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
             </h4>
           )}
           {subtitle && (
-            <p className="mt-1 text-[13px] text-[var(--color-muted-foreground)] leading-relaxed">{subtitle}</p>
+            <p className="mt-1 text-sm text-[var(--color-muted-foreground)] leading-relaxed">{subtitle}</p>
           )}
         </div>
       )}

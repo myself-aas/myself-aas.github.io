@@ -8,10 +8,10 @@ export default function AccessibilityContent() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="sheet-panel p-8 rounded-[2px] border border-rule"
+      className="sheet-panel p-8 rounded-[18px] border border-rule"
     >
       <div className="space-y-4 text-ink-soft leading-relaxed">
-        <h2 className="text-xl font-bold text-ink mt-8">1. What is in place today</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">1. What is in place today</h2>
         <p>
           Every page can be reached and operated with a keyboard alone. Focus states stay visible on links, buttons
           and form fields. Colour pairings for body text are checked against both the light and dark themes, and the
@@ -24,7 +24,7 @@ export default function AccessibilityContent() {
           preference, and no content flashes more than three times per second.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">2. Known limitations</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">2. Known limitations</h2>
         <p>
           Some content is loaded from third parties: GitHub repositories, an ORCID record, Bluesky posts and a live
           weather panel. Their markup is outside my control, so a change upstream can introduce a barrier before I
@@ -40,7 +40,7 @@ export default function AccessibilityContent() {
           .
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">3. Reporting a barrier</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">3. Reporting a barrier</h2>
         <p>
           If something here is difficult or impossible to use with your setup, write to me through the{" "}
           <Link href="/contact" className="text-signal hover:underline">
@@ -51,7 +51,7 @@ export default function AccessibilityContent() {
           document from this site in another format, ask and I will produce it.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">4. Related policies</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">4. Related policies</h2>
         <p>
           How the site handles data is described in the{" "}
           <Link href="/privacy" className="text-signal hover:underline">

@@ -46,12 +46,12 @@ export default function Header() {
       <header className="sticky top-0 hidden h-screen w-[76px] shrink-0 flex-col justify-between border-r border-rule py-6 md:flex xl:w-[248px] xl:px-6">
         <div>
           <Link href="/" aria-label="Ashif Ahmed Shuvo, home" className="block px-3 xl:px-0">
-            <span className="hidden font-serif text-[1.0625rem] leading-[1.25] tracking-[-0.015em] text-ink xl:block">
+            <span className="hidden font-display text-[1.0625rem] leading-[1.25] tracking-[-0.015em] text-ink xl:block">
               Ashif Ahmed
               <br />
               Shuvo
             </span>
-            <span className="font-serif text-[1.15rem] leading-none text-ink xl:hidden">A.</span>
+            <span className="font-display text-[1.15rem] leading-none text-ink xl:hidden">A.</span>
             <span className="datum mt-2 hidden xl:block">Research portfolio</span>
           </Link>
 
@@ -68,7 +68,7 @@ export default function Header() {
                     isActive ? 'text-signal' : 'text-ink-soft hover:text-ink'
                   }`}
                 >
-                  <span className={`figure text-[0.8125rem] ${isActive ? 'text-signal font-semibold' : 'text-ink-soft'}`}>
+                  <span className={`figure text-sm ${isActive ? 'text-signal font-semibold' : 'text-ink-soft'}`}>
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="hidden font-sans text-[0.875rem] tracking-[0.005em] xl:block">
@@ -98,7 +98,7 @@ export default function Header() {
                 rel="noopener noreferrer"
                 title={`${profile.name} (${profile.handle})`}
                 aria-label={`${profile.name} profile`}
-                className="text-ink-soft transition-colors hover:text-signal p-1 hover:bg-band rounded-[2px]"
+                className="text-ink-soft transition-colors hover:text-signal p-1 hover:bg-band rounded-sm"
               >
                 <SocialIcon id={profile.id} className="h-3.5 w-3.5" />
               </a>
@@ -125,7 +125,7 @@ export default function Header() {
               </Tooltip.Trigger>
               <Tooltip.Portal>
                 <Tooltip.Positioner side="top" sideOffset={8}>
-                  <Tooltip.Popup className="rounded-[2px] border border-rule bg-paper px-2.5 py-1 text-[0.8125rem] font-sans text-ink">
+                  <Tooltip.Popup className="rounded-sm border border-rule bg-paper px-2.5 py-1 text-sm font-sans text-ink">
                     Switch theme
                   </Tooltip.Popup>
                 </Tooltip.Positioner>
@@ -135,8 +135,8 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Small screens: Masthead with Hamburger and GitHub link */}
-      <div className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between border-b border-rule bg-paper px-5 md:hidden">
+      {/* Small screens: the global nav — true black, 44px, quiet utility links */}
+      <div className="fixed inset-x-0 top-0 z-50 flex h-11 items-center justify-between bg-black px-5 text-white md:hidden">
         <div className="flex items-center gap-4">
           <Button
             variant="ghost"
@@ -145,7 +145,7 @@ export default function Header() {
             aria-expanded={isMenuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="group flex flex-col items-start gap-1.5 p-1 hover:bg-transparent hover:text-signal"
+            className="group flex flex-col items-start gap-1.5 p-1 text-white hover:bg-transparent hover:text-sky"
           >
             <motion.div 
               className="h-[2px] bg-current rounded-full"
@@ -160,7 +160,7 @@ export default function Header() {
               transition={{ duration: 0.2 }}
             />
           </Button>
-          <Link href="/" className="font-serif text-[0.9375rem] font-medium tracking-[-0.01em] text-ink">
+          <Link href="/" className="font-semibold tracking-[-0.01em] text-white">
             Ashif Ahmed Shuvo
           </Link>
         </div>
@@ -171,7 +171,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="text-ink-soft transition-colors hover:text-ink"
+            className="text-white/80 transition-colors hover:text-sky"
           >
             <Github className="h-5 w-5" />
           </a>
@@ -180,7 +180,7 @@ export default function Header() {
             size="icon"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             aria-label="Switch theme"
-            className="p-1 hover:bg-transparent hover:text-ink"
+            className="p-1 text-white hover:bg-transparent hover:text-sky"
           >
             {!mounted ? (
               <span className="block h-5 w-5" />
@@ -196,12 +196,12 @@ export default function Header() {
       {/* Mobile Navigation Drawer */}
       <Drawer.Root open={isMenuOpen} onOpenChange={setIsMenuOpen} swipeDirection="left">
         <Drawer.Portal>
-          <Drawer.Backdrop className="fixed inset-0 z-40 bg-ink/40 transition-opacity duration-200 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 md:hidden" />
+          <Drawer.Backdrop className="fixed inset-0 z-40 bg-black/40 transition-opacity duration-200 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0 md:hidden" />
           <Drawer.Viewport className="fixed inset-0 z-40 flex md:hidden">
             <Drawer.Popup
               id="mobile-nav-drawer"
               aria-label="Mobile navigation"
-              className="h-full w-4/5 max-w-sm bg-paper border-r border-rule pt-14 transition-transform duration-200 ease-out data-[starting-style]:-translate-x-full data-[ending-style]:-translate-x-full flex flex-col"
+              className="h-full w-4/5 max-w-sm bg-paper border-r border-rule pt-11 transition-transform duration-200 ease-out data-[starting-style]:-translate-x-full data-[ending-style]:-translate-x-full flex flex-col"
             >
               <Drawer.Title className="sr-only">Mobile navigation</Drawer.Title>
               <Drawer.Content className="flex flex-col h-full overflow-y-auto px-5 py-8">
@@ -209,7 +209,7 @@ export default function Header() {
                   <span className="datum">Contents</span>
                   <Drawer.Close
                     aria-label="Close navigation drawer"
-                    className="rounded-[2px] p-1 text-ink-soft hover:bg-band hover:text-ink transition-colors"
+                    className="rounded-sm p-1 text-ink-soft hover:bg-band hover:text-ink transition-colors"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </Drawer.Close>
@@ -226,10 +226,10 @@ export default function Header() {
                           isActive ? 'text-signal' : 'text-ink-soft hover:text-ink'
                         }`}
                       >
-                        <span className={`figure text-[0.8125rem] ${isActive ? 'text-signal font-semibold' : 'text-ink-soft'}`}>
+                        <span className={`figure text-sm ${isActive ? 'text-signal font-semibold' : 'text-ink-soft'}`}>
                           {String(index + 1).padStart(2, '0')}
                         </span>
-                        <span className="font-sans text-lg font-medium">
+                        <span className="font-sans text-lg font-semibold">
                           {item.name}
                         </span>
                       </Link>
@@ -240,7 +240,7 @@ export default function Header() {
                     className="flex items-center gap-4 py-6 mt-4 text-ink hover:text-signal transition-colors border-t border-rule"
                   >
                     <Mail className="h-5 w-5" aria-hidden="true" />
-                    <span className="font-sans text-lg font-medium">Contact</span>
+                    <span className="font-sans text-lg font-semibold">Contact</span>
                   </Link>
                 </nav>
 
@@ -253,10 +253,10 @@ export default function Header() {
                         href={profile.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-ink-soft hover:text-signal transition-colors flex items-center gap-2 p-1.5 rounded-[2px] hover:bg-band"
+                        className="text-ink-soft hover:text-signal transition-colors flex items-center gap-2 p-1.5 rounded-sm hover:bg-band"
                       >
                         <SocialIcon id={profile.id} className="h-4 w-4 shrink-0 text-signal" />
-                        <span className="text-[0.8125rem] font-medium truncate">{profile.name}</span>
+                        <span className="text-sm font-semibold truncate">{profile.name}</span>
                       </a>
                     ))}
                   </div>

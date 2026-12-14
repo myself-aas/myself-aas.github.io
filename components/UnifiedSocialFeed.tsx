@@ -45,7 +45,7 @@ export default function UnifiedSocialFeed({
     return (
       <motion.div
         key={post.cid}
-        className={`group relative bg-band border border-rule rounded-[2px] p-6 mb-4 hover:-translate-y-0.5 hover:border-signal transition-all duration-200 ${
+        className={`group relative bg-band border border-rule rounded-sm p-6 mb-4 hover:-translate-y-0.5 hover:border-signal transition-all duration-200 ${
           isMini ? 'p-5' : ''
         }`}
       >
@@ -64,22 +64,22 @@ export default function UnifiedSocialFeed({
                 src={post.author.avatar || 'https://github.com/myself-aas.png'}
                 alt={post.author.displayName}
                 fill
-                className="rounded-[2px] border border-rule object-cover"
+                className="rounded-sm border border-rule object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-ink truncate group-hover:text-signal transition-colors text-sm">
+                <span className="font-semibold text-ink truncate group-hover:text-signal transition-colors text-sm">
                   {post.author.displayName}
                 </span>
-                <span className="rounded-[2px] bg-paper px-1.5 py-0.5 text-[0.8125rem] font-sans text-ink-soft border border-rule">
+                <span className="rounded-sm bg-paper px-1.5 py-0.5 text-sm font-sans text-ink-soft border border-rule">
                   Bluesky
                 </span>
               </div>
-              <div className="text-[0.8125rem] text-ink-soft truncate">@{post.author.handle}</div>
+              <div className="text-sm text-ink-soft truncate">@{post.author.handle}</div>
             </div>
-            <div className="text-[0.8125rem] text-ink-soft flex items-center gap-1.5 bg-band px-2 py-1 rounded-[2px]">
+            <div className="text-sm text-ink-soft flex items-center gap-1.5 bg-band px-2 py-1 rounded-sm">
               <Clock className="w-3.5 h-3.5" aria-hidden="true" />
               {date}
             </div>
@@ -94,7 +94,7 @@ export default function UnifiedSocialFeed({
           </p>
 
           {!isMini && post.images.length > 0 && (
-            <div className="mt-5 grid grid-cols-1 gap-2 rounded-[2px] overflow-hidden border border-rule">
+            <div className="mt-5 grid grid-cols-1 gap-2 rounded-sm overflow-hidden border border-rule">
               {post.images.map((img, idx) => (
                 <div key={idx} className="relative w-full aspect-video">
                   <Image
@@ -110,7 +110,7 @@ export default function UnifiedSocialFeed({
           )}
 
           <div className="mt-5 flex items-center justify-between pt-4 border-t border-rule">
-            <div className="flex items-center gap-6 text-ink-soft text-[0.8125rem]">
+            <div className="flex items-center gap-6 text-ink-soft text-sm">
               <span className="flex items-center gap-1.5 group-hover:text-signal transition-colors">
                 <MessageSquare className="w-4 h-4" aria-hidden="true" /> {post.replyCount || 0}
               </span>
@@ -118,7 +118,7 @@ export default function UnifiedSocialFeed({
                 <Share2 className="w-4 h-4" aria-hidden="true" /> {post.repostCount || 0}
               </span>
             </div>
-            <div className="text-[0.8125rem] font-bold text-signal flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0">
+            <div className="text-sm font-semibold text-signal flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0">
               Read Thread <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function UnifiedSocialFeed({
                 <Tabs.Tab
                   key={cat.id}
                   value={cat.id}
-                  className="rounded-[2px] px-3.5 py-1.5 text-[0.8125rem] font-sans font-medium transition-colors border border-rule bg-band text-ink-soft hover:border-ink hover:text-ink cursor-pointer data-[active]:border-signal data-[active]:bg-signal data-[active]:text-paper"
+                  className="rounded-sm px-3.5 py-1.5 text-sm font-sans font-semibold transition-colors border border-rule bg-band text-ink-soft hover:border-ink hover:text-ink cursor-pointer data-[active]:border-signal data-[active]:bg-signal data-[active]:text-paper"
                 >
                   {cat.label}
                 </Tabs.Tab>
@@ -169,7 +169,7 @@ export default function UnifiedSocialFeed({
             href={`https://bsky.app/profile/${HANDLE}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[0.8125rem] font-sans text-signal hover:underline"
+            className="inline-flex items-center gap-1 text-sm font-sans text-signal hover:underline"
           >
             @{HANDLE} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
@@ -188,7 +188,7 @@ export default function UnifiedSocialFeed({
           {mainPosts.length > 0 ? (
             mainPosts.map((post) => renderPost(post))
           ) : (
-            <div className="border border-rule bg-band py-16 text-center text-ink-soft rounded-[2px]">
+            <div className="border border-rule bg-band py-16 text-center text-ink-soft rounded-sm">
               No updates currently available in this category.
             </div>
           )}

@@ -79,12 +79,12 @@ export default function TableOfContents({ items, defaultCollapsed = false }: Tab
   };
 
   return (
-    <div className="my-6 sticky top-20 z-20 w-full transition-all duration-200">
+    <div className="my-6 sticky top-16 z-20 w-full transition-all duration-200">
       <Collapsible.Root
         open={isOpen}
         onOpenChange={setIsOpen}
         render={<nav aria-label="Table of contents" />}
-        className="overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-[var(--color-card)] shadow-xs transition-colors"
+        className="overflow-hidden rounded-[18px] border border-rule frosted transition-colors"
       >
         <Progress.Root value={readingProgress} aria-label="Article reading progress">
           <Progress.Track className="h-0.5 w-full bg-[var(--color-border)]/40 overflow-hidden">
@@ -102,7 +102,7 @@ export default function TableOfContents({ items, defaultCollapsed = false }: Tab
             <ListTree className="h-4 w-4 text-[var(--color-brand-primary)] shrink-0" aria-hidden="true" />
             <span className="flex items-center gap-2">
               <span>Table of Contents</span>
-              <span className="rounded-full bg-[var(--color-secondary)] px-2.5 py-0.5 text-[11px] font-mono text-[var(--color-muted-foreground)] border border-[var(--color-border)]">
+              <span className="rounded-full bg-[var(--color-secondary)] px-2.5 py-0.5 text-xs font-mono text-[var(--color-muted-foreground)] border border-[var(--color-border)]">
                 {items.length} sections
               </span>
             </span>
@@ -136,7 +136,7 @@ export default function TableOfContents({ items, defaultCollapsed = false }: Tab
         </div>
 
         <Collapsible.Panel className="overflow-hidden border-t border-[var(--color-border)] px-3 py-3 bg-[var(--color-card)] max-h-[55vh] overflow-y-auto transition-[height,opacity] duration-200 data-[starting-style]:h-0 data-[starting-style]:opacity-0 data-[ending-style]:h-0 data-[ending-style]:opacity-0">
-          <ul className="space-y-1 text-[13px] font-sans">
+          <ul className="space-y-1 text-sm font-sans">
             {items.map((item) => {
               const isActive = activeId === item.id;
               const levelIndent =
@@ -149,7 +149,7 @@ export default function TableOfContents({ items, defaultCollapsed = false }: Tab
                     onClick={(e) => handleScrollToHeading(item.id, e)}
                     className={`group flex items-start gap-2 rounded-lg px-2.5 py-1.5 transition-all ${
                       isActive
-                        ? 'bg-[var(--color-brand-primary)]/10 font-medium text-[var(--color-brand-primary)]'
+                        ? 'bg-[var(--color-brand-primary)]/10 font-semibold text-[var(--color-brand-primary)]'
                         : 'text-[var(--color-muted-foreground)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-foreground)]'
                     }`}
                   >

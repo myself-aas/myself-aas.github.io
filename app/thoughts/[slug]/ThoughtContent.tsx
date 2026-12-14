@@ -68,7 +68,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             h1({ node, children, ...props }) {
               const id = getHeadingId(children, node?.position?.start?.line);
               return (
-                <h1 id={id} className="scroll-mt-24 font-serif text-3xl font-[560] mt-12 mb-5 text-ink border-b border-rule/50 pb-3" {...props}>
+                <h1 id={id} className="scroll-mt-24 font-display text-3xl font-semibold mt-12 mb-5 text-ink border-b border-rule/50 pb-3" {...props}>
                   {children}
                 </h1>
               );
@@ -76,7 +76,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             h2({ node, children, ...props }) {
               const id = getHeadingId(children, node?.position?.start?.line);
               return (
-                <h2 id={id} className="scroll-mt-24 font-serif text-2xl font-[560] mt-10 mb-4 text-ink border-b border-rule/40 pb-2" {...props}>
+                <h2 id={id} className="scroll-mt-24 font-display text-2xl font-semibold mt-10 mb-4 text-ink border-b border-rule/40 pb-2" {...props}>
                   {children}
                 </h2>
               );
@@ -84,7 +84,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             h3({ node, children, ...props }) {
               const id = getHeadingId(children, node?.position?.start?.line);
               return (
-                <h3 id={id} className="scroll-mt-24 font-serif text-xl font-[560] mt-8 mb-3 text-ink" {...props}>
+                <h3 id={id} className="scroll-mt-24 font-display text-xl font-semibold mt-8 mb-3 text-ink" {...props}>
                   {children}
                 </h3>
               );
@@ -92,7 +92,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             h4({ node, children, ...props }) {
               const id = getHeadingId(children, node?.position?.start?.line);
               return (
-                <h4 id={id} className="scroll-mt-24 font-serif text-lg font-[560] mt-6 mb-2 text-ink" {...props}>
+                <h4 id={id} className="scroll-mt-24 font-display text-lg font-semibold mt-6 mb-2 text-ink" {...props}>
                   {children}
                 </h4>
               );
@@ -123,7 +123,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
               if (!className) {
                 return (
                   <code
-                    className="bg-band px-1.5 py-0.5 rounded-[2px] text-[0.8125rem] font-mono text-signal border border-rule/60"
+                    className="bg-band px-1.5 py-0.5 rounded-sm text-sm font-mono text-signal border border-rule/60"
                     {...props}
                   >
                     {children}
@@ -133,11 +133,11 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
 
               // Block code container
               return (
-                <div className="my-6 rounded-[2px] border border-rule bg-band/80 overflow-hidden shadow-xs">
-                  <div className="flex items-center justify-between border-b border-rule bg-band px-3 py-1.5 text-[0.8125rem] font-mono text-ink-soft">
+                <div className="my-6 rounded-sm border border-rule bg-band/80 overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-rule bg-band px-3 py-1.5 text-sm font-mono text-ink-soft">
                     <span className="uppercase">{language || 'code'}</span>
                   </div>
-                  <pre className="p-4 overflow-x-auto text-[0.8125rem] font-mono text-ink leading-relaxed">
+                  <pre className="p-4 overflow-x-auto text-sm font-mono text-ink leading-relaxed">
                     <code>{codeString}</code>
                   </pre>
                 </div>
@@ -145,8 +145,8 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             },
             table({ children }) {
               return (
-                <div className="my-6 overflow-x-auto rounded-[2px] border border-rule bg-band/40 shadow-xs">
-                  <table className="w-full text-left border-collapse text-[0.8125rem] font-sans text-ink">
+                <div className="my-6 overflow-x-auto rounded-sm border border-rule bg-band/40">
+                  <table className="w-full text-left border-collapse text-sm font-sans text-ink">
                     {children}
                   </table>
                 </div>
@@ -154,7 +154,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             },
             thead({ children }) {
               return (
-                <thead className="bg-band border-b border-rule text-ink font-semibold uppercase tracking-wider text-[0.8125rem]">
+                <thead className="bg-band border-b border-rule text-ink font-semibold uppercase tracking-wider text-sm">
                   {children}
                 </thead>
               );
@@ -179,7 +179,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             },
             blockquote({ children }) {
               return (
-                <blockquote className="my-6 border-l-2 border-signal bg-band/40 py-3 pl-4 pr-3 rounded-r-[2px] italic text-ink-soft text-base">
+                <blockquote className="my-6 border-l-2 border-signal bg-band/40 py-3 pl-4 pr-3 rounded-r-sm italic text-ink-soft text-[1.0625rem]">
                   {children}
                 </blockquote>
               );

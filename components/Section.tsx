@@ -52,7 +52,7 @@ export default function Section(props: PageSectionProps | FeedSectionProps) {
         className="scroll-mt-16 border-t border-rule px-5 py-10 first:border-t-0 md:px-10 md:py-12"
       >
         <div className="mb-6 flex items-baseline justify-between gap-6">
-          <h2 className="text-[1.3rem] tracking-[-0.015em] text-ink">{feed.title}</h2>
+          <h2 className="text-[1.3125rem] tracking-[-0.01em] text-ink">{feed.title}</h2>
           {feed.viewMore && (
             <Link
               href={feed.viewMore.href}

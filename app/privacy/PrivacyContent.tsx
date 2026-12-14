@@ -8,10 +8,10 @@ export default function PrivacyContent() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="sheet-panel p-8 rounded-[2px] border border-rule"
+      className="sheet-panel p-8 rounded-[18px] border border-rule"
     >
       <div className="space-y-4 text-ink-soft leading-relaxed">
-        <h2 className="text-xl font-bold text-ink mt-8">1. What is collected</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">1. What is collected</h2>
         <p>
           If you use the contact form, the name, email address and message you type are sent to a form-handling
           provider and forwarded to my inbox. Nothing else is requested: there is no account, no newsletter signup
@@ -23,14 +23,14 @@ export default function PrivacyContent() {
           do not have access to it beyond aggregate traffic counts.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">2. How it is used</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">2. How it is used</h2>
         <p>
           A message you send is used for one purpose: replying to you. It is not added to a mailing list, not sold,
           not shared with an advertiser and not used to train a model. Correspondence is kept for as long as the
           conversation is useful, then deleted.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">3. Third-party services</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">3. Third-party services</h2>
         <p>
           The contact form is delivered by Formspree, which processes the submission on my behalf. Panels in the
           sidebar load public data from GitHub, ORCID, Bluesky, Open-Meteo and the Metropolitan Museum of Art; those
@@ -38,14 +38,14 @@ export default function PrivacyContent() {
           visit. Each provider applies its own policy.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">4. Security</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">4. Security</h2>
         <p>
           The site is served over HTTPS. Access to my mailbox and to the repository that publishes these pages is
           protected by two-factor authentication. Because the site is static, there is no database of user records to
           lose.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">5. Your choices</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">5. Your choices</h2>
         <p>
           Write to me at any time to ask what correspondence is held, to have it corrected, or to have it erased. I
           will confirm and action the request within thirty days. If you are in the European Union or the United
@@ -53,7 +53,7 @@ export default function PrivacyContent() {
           complain to your local supervisory authority.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">6. Related policies</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">6. Related policies</h2>
         <p>
           The{" "}
           <Link href="/cookies" className="text-signal hover:underline">

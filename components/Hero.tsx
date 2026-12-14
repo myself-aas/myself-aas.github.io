@@ -45,7 +45,7 @@ export default function Hero() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="datum block">Ashif Ahmed Shuvo</span>
-            <span className="mt-4 block font-serif text-[clamp(2.3rem,5.6vw,3.5rem)] font-[560] leading-[1.03] tracking-[-0.025em] text-ink">
+            <span className="mt-4 block text-[clamp(2.125rem,5.6vw,3.5rem)] font-semibold leading-[1.07] tracking-[-0.015em] text-ink">
               Models that hold up in a field, not just on a benchmark.
             </span>
           </motion.h1>
@@ -56,12 +56,12 @@ export default function Hero() {
             width={208}
             height={208}
             priority
-            className="hidden h-[104px] w-[104px] shrink-0 border border-rule object-cover grayscale sm:block"
+            className="hidden h-[104px] w-[104px] shrink-0 rounded-sm object-cover shadow-product sm:block"
           />
         </div>
 
         <motion.p
-          className="measure mt-6 text-[1.0625rem] leading-[1.6] text-ink-soft"
+          className="measure mt-6 text-[1.0625rem] leading-[1.47] text-ink-soft"
           initial={reduceMotion ? undefined : { opacity: 0, y: 10 }}
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -89,15 +89,15 @@ export default function Hero() {
                 }}
               />
               <dt className="datum">{record.label}</dt>
-              <dd className="mt-1 text-[0.9375rem] leading-[1.5] text-ink sm:mt-0">{record.value}</dd>
+              <dd className="mt-1 text-[1.0625rem] leading-[1.47] text-ink sm:mt-0">{record.value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-9 flex items-center gap-5 pt-2 border-t border-rule/40">
+        <div className="mt-9 flex flex-wrap items-center gap-4 pt-2">
           <Link
             href="/contact"
-            className="rail-link text-signal font-medium underline decoration-signal/40 underline-offset-4 transition-colors hover:decoration-signal"
+            className="inline-flex items-center justify-center rounded-full bg-signal px-[22px] py-[11px] text-[1.0625rem] leading-none tracking-[-0.022em] text-white transition-all duration-150 hover:bg-signal-deep active:scale-[0.95]"
           >
             Write to me
           </Link>
@@ -105,7 +105,7 @@ export default function Hero() {
             href="/Ashif_Ahmed_Shuvo_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="rail-link text-ink underline decoration-rule underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
+            className="inline-flex items-center justify-center rounded-full border border-signal px-[22px] py-[11px] text-[1.0625rem] leading-none tracking-[-0.022em] text-signal transition-colors duration-150 hover:bg-signal/5"
           >
             Résumé
           </a>
