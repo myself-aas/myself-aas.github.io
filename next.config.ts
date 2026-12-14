@@ -65,9 +65,9 @@ const nextConfig: NextConfig = {
   // Static export: GitHub Pages serves the built `out/` directory directly
   // (see .github/workflows/deploy.yml).
   output: 'export',
-  // The GitHub Pages project site lives under /myself-aas. CI sets
-  // NEXT_PUBLIC_BASE_PATH=/myself-aas at build time; leave it unset for local
-  // dev so the app still serves from the root.
+  // The site is published at the domain root (the myself-aas.github.io user
+  // site), so no base path is set. NEXT_PUBLIC_BASE_PATH remains available
+  // for building a project-site variant under a subpath.
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   // Pages serves the exported directory, so every route ends in a slash.
   // Keeping links and canonicals in that form avoids a redirect hop per page.

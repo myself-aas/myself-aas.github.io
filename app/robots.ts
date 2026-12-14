@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 
-// Static export: emitted as /myself-aas/robots.txt at build time.
+// Static export: emitted as /robots.txt at build time.
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {

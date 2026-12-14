@@ -76,12 +76,11 @@ The build log prints `[orcid] read N works from 0009-0003-5734-1519` on success.
 
 Pushes to `main` trigger `.github/workflows/deploy.yml`, which runs a static
 export (`output: 'export'`, written to `out/`) and publishes it with GitHub
-Actions to [myself-aas.github.io/myself-aas](https://myself-aas.github.io/myself-aas/).
+Actions to [myself-aas.github.io](https://myself-aas.github.io/).
 
-- The CI build sets `NEXT_PUBLIC_BASE_PATH=/myself-aas` because the project
-  site is served under that prefix. To produce the same build locally:
-  `NEXT_PUBLIC_BASE_PATH=/myself-aas npm run build`; a plain `npm run build`
-  emits a root-prefixed export for local inspection only.
+- The site is served at the domain root, which GitHub Pages only does for a
+  repository named `myself-aas.github.io` (the user-site naming rule), so the
+  build sets no base path — a plain `npm run build` is the deployable build.
 - The export has no API runtime. Newsletter forms call
   `NEXT_PUBLIC_NEWSLETTER_WEBHOOK_URL` (a repository variable in CI) directly
   from the browser; without it they confirm optimistically, as the old API
