@@ -7,6 +7,7 @@ import { Field } from '@base-ui/react/field';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { useToastManager } from './ui/toast';
+import { subscribeToNewsletter } from '@/lib/newsletter';
 
 interface NewsletterSubscriptionProps {
   variant?: 'banner' | 'compact' | 'inline';
@@ -41,16 +42,10 @@ export default function NewsletterSubscription({
     setSuccessMessage('');
 
     try {
-      const res = await fetch('/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, topic: 'research-thoughts' }),
-      });
+      const data = await subscribeToNewsletter(email, 'research-thoughts');
 
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        const msg = data.message || 'Subscribed successfully. Thank you for following the research.';
+      if (data.success) {
+        const msg = data.message;
         setStatus('success');
         setSuccessMessage(msg);
         setEmail('');
@@ -60,7 +55,7 @@ export default function NewsletterSubscription({
           type: 'success',
         });
       } else {
-        const err = data.error || 'Failed to subscribe. Please try again.';
+        const err = data.error;
         setStatus('error');
         setErrorMessage(err);
         toastManager.add({

@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   ExternalLink,
   TrendingUp,
@@ -19,14 +20,15 @@ import { formatDate } from '@/lib/utils';
 const ResumeWidget = () => {
   return (
     <div className="border-t border-rule py-4">
-      <a 
-        href="/Ashif_Ahmed_Shuvo_Resume.pdf" 
+      <Link
+        href="/Ashif_Ahmed_Shuvo_Resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
+        prefetch={false}
         className="flex items-center justify-center gap-2 w-full rounded-full border border-signal px-[22px] py-[11px] text-[1.0625rem] tracking-[-0.022em] text-signal hover:bg-signal/5 transition-colors active:scale-[0.95]"
       >
         View Resume <FileText className="w-4 h-4" />
-      </a>
+      </Link>
     </div>
   );
 };

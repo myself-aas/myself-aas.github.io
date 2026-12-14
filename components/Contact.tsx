@@ -3,6 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { Send, CheckCircle2, FileText } from 'lucide-react';
 import { useState } from 'react';
@@ -163,14 +164,15 @@ export default function Contact() {
             </Button>
 
             <div className="pt-4 border-t border-rule mt-4">
-              <a
+              <Link
                 href="/Ashif_Ahmed_Shuvo_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                prefetch={false}
                 className="flex w-full items-center justify-center gap-2 rounded-full border border-signal px-[22px] py-[11px] text-center font-sans text-[1.0625rem] tracking-[-0.022em] text-signal transition-colors hover:bg-signal hover:text-white active:scale-[0.95]"
               >
                 View Full Resume <FileText className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </Form>
         )}

@@ -8,6 +8,7 @@ import { Field } from '@base-ui/react/field';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { useToastManager } from './ui/toast';
+import { subscribeToNewsletter } from '@/lib/newsletter';
 
 export default function SubscribeThoughts() {
   const [email, setEmail] = useState('');
@@ -26,13 +27,8 @@ export default function SubscribeThoughts() {
     setStatus('loading');
     setErrorMessage('');
     try {
-      const res = await fetch('/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, topic: 'research-thoughts' }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
+      const data = await subscribeToNewsletter(email, 'research-thoughts');
+      if (data.success) {
         setStatus('success');
         setEmail('');
         toastManager.add({
@@ -41,7 +37,7 @@ export default function SubscribeThoughts() {
           type: 'success',
         });
       } else {
-        const err = data.error || 'Unable to subscribe right now. Please try again.';
+        const err = data.error;
         setStatus('error');
         setErrorMessage(err);
         toastManager.add({

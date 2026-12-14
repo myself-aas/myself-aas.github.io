@@ -72,6 +72,21 @@ The build log prints `[orcid] read N works from 0009-0003-5734-1519` on success.
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
+## 🌐 Deployment (GitHub Pages)
+
+Pushes to `main` trigger `.github/workflows/deploy.yml`, which runs a static
+export (`output: 'export'`, written to `out/`) and publishes it with GitHub
+Actions to [myself-aas.github.io/me](https://myself-aas.github.io/me/).
+
+- The CI build sets `NEXT_PUBLIC_BASE_PATH=/me` because the project site is
+  served under that prefix. To produce the same build locally:
+  `NEXT_PUBLIC_BASE_PATH=/me npm run build`; a plain `npm run build` emits a
+  root-prefixed export for local inspection only.
+- The export has no API runtime. Newsletter forms call
+  `NEXT_PUBLIC_NEWSLETTER_WEBHOOK_URL` (a repository variable in CI) directly
+  from the browser; without it they confirm optimistically, as the old API
+  route did when no provider keys were configured.
+
 ## 📂 Project Structure
 
 - `app/`: Next.js App Router pages and layouts.

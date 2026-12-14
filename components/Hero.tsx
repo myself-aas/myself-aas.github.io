@@ -101,14 +101,15 @@ export default function Hero() {
           >
             Write to me
           </Link>
-          <a
+          <Link
             href="/Ashif_Ahmed_Shuvo_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
+            prefetch={false}
             className="inline-flex items-center justify-center rounded-full border border-signal px-[22px] py-[11px] text-[1.0625rem] leading-none tracking-[-0.022em] text-signal transition-colors duration-150 hover:bg-signal/5"
           >
             Résumé
-          </a>
+          </Link>
         </div>
       </div>
 

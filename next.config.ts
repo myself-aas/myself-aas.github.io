@@ -62,8 +62,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  output: 'standalone',
-  // GitHub Pages serves the exported directory, so every route ends in a slash.
+  // Static export: GitHub Pages serves the built `out/` directory directly
+  // (see .github/workflows/deploy.yml).
+  output: 'export',
+  // The GitHub Pages project site lives under /me. CI sets
+  // NEXT_PUBLIC_BASE_PATH=/me at build time; leave it unset for local dev so
+  // the app still serves from the root.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  // Pages serves the exported directory, so every route ends in a slash.
   // Keeping links and canonicals in that form avoids a redirect hop per page.
   trailingSlash: true,
   transpilePackages: ['motion'],

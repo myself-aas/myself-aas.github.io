@@ -26,35 +26,18 @@ function loadMermaid(): Promise<MermaidApi> {
     return window.__mermaidLoaderPromise;
   }
 
-  window.__mermaidLoaderPromise = new Promise<MermaidApi>((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>('script[data-mermaid-vendor="true"]');
-    if (existing) {
-      existing.addEventListener('load', () => {
-        if (window.mermaid) resolve(window.mermaid);
-        else reject(new Error('Mermaid global unavailable after load'));
-      });
-      existing.addEventListener('error', () => reject(new Error('Failed to load Mermaid script')));
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = '/api/vendor/mermaid/';
-    script.async = true;
-    script.dataset.mermaidVendor = 'true';
-    script.onload = () => {
-      if (window.mermaid) {
-        resolve(window.mermaid);
-      } else {
-        window.__mermaidLoaderPromise = undefined;
-        reject(new Error('Mermaid global unavailable after load'));
-      }
-    };
-    script.onerror = () => {
+  // Lazy-load mermaid through the bundler: the site is a static GitHub Pages
+  // export, so there is no API route to vendor the script at runtime.
+  window.__mermaidLoaderPromise = import('mermaid')
+    .then((mod) => {
+      const mermaid = mod.default as unknown as MermaidApi;
+      window.mermaid = mermaid;
+      return mermaid;
+    })
+    .catch((err) => {
       window.__mermaidLoaderPromise = undefined;
-      reject(new Error('Failed to load Mermaid script'));
-    };
-    document.head.appendChild(script);
-  });
+      throw err;
+    });
 
   return window.__mermaidLoaderPromise;
 }
