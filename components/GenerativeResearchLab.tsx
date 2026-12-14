@@ -314,10 +314,10 @@ export default function GenerativeResearchLab() {
         paramsRef.current;
       const pointer = pointerRef.current;
 
-      // Palette mappings: terracotta (#b05730), iris (#9c87f5), primary (#c96442), burnt umber (#b4552d)
+      // Palette mappings: Action Blue (#0066cc), Sky Blue (#2997ff), chip gray (#d2d2d7), system orange (#ff9500)
       const colors = isDark
-        ? ['#d97757', '#9c87f5', '#dbd3f0', '#b4552d', '#ded8c4']
-        : ['#c96442', '#7c64e6', '#b05730', '#83827d', '#535146'];
+        ? ['#2997ff', '#5ac8fa', '#48484a', '#ff9f0a', '#a1a1a6']
+        : ['#0066cc', '#2997ff', '#0055b3', '#7a7a7a', '#333333'];
 
       // ==========================================
       // MODE 1: AGROMETEOROLOGY VECTOR FLOW FIELD
@@ -540,11 +540,11 @@ export default function GenerativeResearchLab() {
       {/* Header and description */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-rule pb-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-2 py-0.5 rounded-[2px] bg-accent text-[0.75rem] font-sans font-medium text-accent-foreground mb-2">
+          <div className="inline-flex items-center gap-2 px-2 py-0.5 rounded-sm bg-accent text-[0.75rem] font-sans font-semibold text-accent-foreground mb-2">
             <Sparkles className="h-3 w-3 text-signal" aria-hidden="true" />
             <span>Interactive Scientific Simulation</span>
           </div>
-          <h3 className="font-serif text-2xl font-[560] text-ink tracking-tight">
+          <h3 className="font-display text-2xl font-semibold text-ink tracking-tight">
             Generative Research Simulation Lab
           </h3>
           <p className="text-[0.875rem] text-ink-soft max-w-2xl mt-1 leading-relaxed">
@@ -601,7 +601,7 @@ export default function GenerativeResearchLab() {
 
       {/* Mode selection pills */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-[0.8125rem] font-sans font-medium text-ink-soft mr-2">
+        <span className="text-sm font-sans font-semibold text-ink-soft mr-2">
           Simulation Domain:
         </span>
         <button
@@ -610,9 +610,9 @@ export default function GenerativeResearchLab() {
             setMode('agrometeorology');
             setActivePreset('Monsoon Inflow Front');
           }}
-          className={`px-3.5 py-1.5 text-[0.8125rem] font-sans rounded-[2px] transition-all flex items-center gap-2 border cursor-pointer ${
+          className={`px-3.5 py-1.5 text-sm font-sans rounded-sm transition-all flex items-center gap-2 border cursor-pointer ${
             mode === 'agrometeorology'
-              ? 'bg-signal text-paper border-signal font-medium shadow-xs'
+              ? 'bg-signal text-paper border-signal font-semibold'
               : 'bg-band text-ink border-rule hover:border-signal/50'
           }`}
         >
@@ -626,9 +626,9 @@ export default function GenerativeResearchLab() {
             setMode('biometrics');
             setActivePreset('HEART-Net Muzzle Contour');
           }}
-          className={`px-3.5 py-1.5 text-[0.8125rem] font-sans rounded-[2px] transition-all flex items-center gap-2 border cursor-pointer ${
+          className={`px-3.5 py-1.5 text-sm font-sans rounded-sm transition-all flex items-center gap-2 border cursor-pointer ${
             mode === 'biometrics'
-              ? 'bg-signal text-paper border-signal font-medium shadow-xs'
+              ? 'bg-signal text-paper border-signal font-semibold'
               : 'bg-band text-ink border-rule hover:border-signal/50'
           }`}
         >
@@ -646,14 +646,14 @@ export default function GenerativeResearchLab() {
               key={p.name}
               type="button"
               onClick={() => handleSelectPreset(p)}
-              className={`p-3 rounded-[2px] text-left border transition-all cursor-pointer ${
+              className={`p-3 rounded-sm text-left border transition-all cursor-pointer ${
                 isSelected
-                  ? 'border-signal bg-accent/60 shadow-xs'
+                  ? 'border-signal bg-accent/60'
                   : 'border-rule bg-band/70 hover:border-signal/40'
               }`}
             >
               <div className="flex items-center justify-between gap-1">
-                <span className="text-[0.8125rem] font-sans font-medium text-ink">
+                <span className="text-sm font-sans font-semibold text-ink">
                   {p.name}
                 </span>
                 {isSelected && (
@@ -671,7 +671,7 @@ export default function GenerativeResearchLab() {
       {/* Main Canvas Visualizer Viewport */}
       <div
         ref={containerRef}
-        className="relative w-full rounded-[2px] border border-rule bg-card overflow-hidden shadow-xs cursor-crosshair group"
+        className="relative w-full rounded-sm border border-rule bg-card overflow-hidden cursor-crosshair group"
       >
         <canvas
           ref={canvasRef}
@@ -681,7 +681,7 @@ export default function GenerativeResearchLab() {
         />
 
         {/* Live interaction prompt overlay */}
-        <div className="absolute top-3 right-3 pointer-events-none bg-background/85 backdrop-blur-xs border border-rule px-2.5 py-1 rounded-[2px] text-[0.75rem] font-mono text-ink-soft transition-opacity opacity-75 group-hover:opacity-100">
+        <div className="absolute top-3 right-3 pointer-events-none bg-background/85 backdrop-blur-xs border border-rule px-2.5 py-1 rounded-sm text-[0.75rem] font-mono text-ink-soft transition-opacity opacity-75 group-hover:opacity-100">
           <span className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" />
             <span>Pointer interacts with vector field</span>
@@ -690,8 +690,8 @@ export default function GenerativeResearchLab() {
 
         {/* Real-time scientific telemetry badges */}
         <div className="absolute bottom-3 left-3 right-3 pointer-events-none flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 bg-background/90 backdrop-blur-xs border border-rule p-1.5 rounded-[2px] text-[0.75rem] font-mono text-ink">
-            <span className="px-2 py-0.5 rounded-[2px] bg-accent text-accent-foreground font-medium">
+          <div className="flex flex-wrap items-center gap-2 bg-background/90 backdrop-blur-xs border border-rule p-1.5 rounded-sm text-[0.75rem] font-mono text-ink">
+            <span className="px-2 py-0.5 rounded-sm bg-accent text-accent-foreground font-semibold">
               Mode: {mode === 'agrometeorology' ? 'Advection Field' : 'Topological Mesh'}
             </span>
             <span className="px-2 py-0.5 tabular-nums">
@@ -708,7 +708,7 @@ export default function GenerativeResearchLab() {
             </span>
           </div>
 
-          <div className="bg-background/90 backdrop-blur-xs border border-rule px-2.5 py-1 rounded-[2px] text-[0.75rem] font-sans text-ink-soft hidden lg:block">
+          <div className="bg-background/90 backdrop-blur-xs border border-rule px-2.5 py-1 rounded-sm text-[0.75rem] font-sans text-ink-soft hidden lg:block">
             {mode === 'agrometeorology'
               ? '∂u/∂x + ∂v/∂y convective continuum'
               : 'HEART-Net latent keypoint loss (λ = 0.04)'}
@@ -717,7 +717,7 @@ export default function GenerativeResearchLab() {
       </div>
 
       {/* Reactive Parameter Controls (Sliders) */}
-      <div className="rounded-[2px] border border-rule bg-band p-4 sm:p-6 flex flex-col gap-5">
+      <div className="rounded-sm border border-rule bg-band p-4 sm:p-6 flex flex-col gap-5">
         <div className="flex items-center justify-between border-b border-rule pb-3">
           <div className="flex items-center gap-2">
             <Sliders className="h-4 w-4 text-signal" aria-hidden="true" />
@@ -733,11 +733,11 @@ export default function GenerativeResearchLab() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* Slider 1: Velocity */}
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-[0.8125rem]">
+            <div className="flex items-center justify-between text-sm">
               <label htmlFor="param-velocity" className="font-sans text-ink">
                 Flow Velocity / Step
               </label>
-              <span className="font-mono text-[0.75rem] font-medium text-signal tabular-nums">
+              <span className="font-mono text-[0.75rem] font-semibold text-signal tabular-nums">
                 {velocity.toFixed(2)}x
               </span>
             </div>
@@ -752,7 +752,7 @@ export default function GenerativeResearchLab() {
                 setVelocity(parseFloat(e.target.value));
                 setActivePreset('Custom');
               }}
-              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-[2px]"
+              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-sm"
             />
             <p className="text-[0.6875rem] text-ink-soft">
               Temporal advancement scale of vector integration
@@ -761,11 +761,11 @@ export default function GenerativeResearchLab() {
 
           {/* Slider 2: Density / Nodes */}
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-[0.8125rem]">
+            <div className="flex items-center justify-between text-sm">
               <label htmlFor="param-density" className="font-sans text-ink">
                 Vector Density / Nodes
               </label>
-              <span className="font-mono text-[0.75rem] font-medium text-signal tabular-nums">
+              <span className="font-mono text-[0.75rem] font-semibold text-signal tabular-nums">
                 {density}
               </span>
             </div>
@@ -780,7 +780,7 @@ export default function GenerativeResearchLab() {
                 setDensity(parseInt(e.target.value, 10));
                 setActivePreset('Custom');
               }}
-              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-[2px]"
+              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-sm"
             />
             <p className="text-[0.6875rem] text-ink-soft">
               Number of concurrent fluid streamlines or keypoint nodes
@@ -789,11 +789,11 @@ export default function GenerativeResearchLab() {
 
           {/* Slider 3: Turbulence */}
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-[0.8125rem]">
+            <div className="flex items-center justify-between text-sm">
               <label htmlFor="param-turbulence" className="font-sans text-ink">
                 Turbulence / Entropy
               </label>
-              <span className="font-mono text-[0.75rem] font-medium text-signal tabular-nums">
+              <span className="font-mono text-[0.75rem] font-semibold text-signal tabular-nums">
                 {turbulence.toFixed(2)}
               </span>
             </div>
@@ -808,7 +808,7 @@ export default function GenerativeResearchLab() {
                 setTurbulence(parseFloat(e.target.value));
                 setActivePreset('Custom');
               }}
-              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-[2px]"
+              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-sm"
             />
             <p className="text-[0.6875rem] text-ink-soft">
               Curvature variance and thermal curl noise intensity
@@ -817,11 +817,11 @@ export default function GenerativeResearchLab() {
 
           {/* Slider 4: Tension */}
           <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-[0.8125rem]">
+            <div className="flex items-center justify-between text-sm">
               <label htmlFor="param-tension" className="font-sans text-ink">
                 Field Elasticity / Tension
               </label>
-              <span className="font-mono text-[0.75rem] font-medium text-signal tabular-nums">
+              <span className="font-mono text-[0.75rem] font-semibold text-signal tabular-nums">
                 {tension.toFixed(2)}
               </span>
             </div>
@@ -836,7 +836,7 @@ export default function GenerativeResearchLab() {
                 setTension(parseFloat(e.target.value));
                 setActivePreset('Custom');
               }}
-              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-[2px]"
+              className="w-full accent-signal cursor-pointer h-1.5 bg-border rounded-sm"
             />
             <p className="text-[0.6875rem] text-ink-soft">
               Spring stiffness and proximity graph connectivity radius
@@ -846,24 +846,24 @@ export default function GenerativeResearchLab() {
       </div>
 
       {/* Scientific context monograph footer */}
-      <div className="rounded-[2px] border border-rule bg-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="rounded-sm border border-rule bg-card p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <Activity className="h-5 w-5 text-signal shrink-0 mt-0.5" aria-hidden="true" />
           <div>
-            <h5 className="font-serif text-base font-[560] text-ink">
+            <h5 className="font-display text-[1.0625rem] font-semibold text-ink">
               Mathematical Underpinnings of the Simulation
             </h5>
-            <p className="text-[0.8125rem] text-ink-soft mt-0.5 leading-relaxed">
+            <p className="text-sm text-ink-soft mt-0.5 leading-relaxed">
               This visual engine maps directly to Ashif Ahmed Shuvo&apos;s research domains: combining atmospheric convective equations with deep topological landmark estimation architectures.
             </p>
           </div>
         </div>
 
         <div className="shrink-0 flex items-center gap-3 text-[0.75rem] font-mono text-ink-soft">
-          <span className="px-2 py-1 bg-band rounded-[2px] border border-rule">
+          <span className="px-2 py-1 bg-band rounded-sm border border-rule">
             Canvas 2D • 60 FPS
           </span>
-          <span className="px-2 py-1 bg-band rounded-[2px] border border-rule">
+          <span className="px-2 py-1 bg-band rounded-sm border border-rule">
             Zero-GC Pool
           </span>
         </div>

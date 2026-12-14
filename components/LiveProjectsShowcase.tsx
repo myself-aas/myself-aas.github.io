@@ -97,16 +97,16 @@ export default function LiveProjectsShowcase() {
     <div className="w-full space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
         <div>
-          <h3 className="font-serif text-xl sm:text-2xl font-[560] text-ink flex items-center gap-2.5">
+          <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink flex items-center gap-2.5">
             <Radio className="h-5 w-5 text-teal" aria-hidden="true" />
             <span>Live Deployed Applications</span>
           </h3>
-          <p className="text-[0.8125rem] sm:text-sm text-ink-soft mt-1">
+          <p className="text-sm sm:text-sm text-ink-soft mt-1">
             Production web apps, climate alert platforms, and research tools
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-[2px] bg-band px-3 py-1 text-[0.8125rem] font-sans font-medium text-teal border border-rule">
+          <span className="inline-flex items-center gap-2 rounded-sm bg-band px-3 py-1 text-sm font-sans font-semibold text-teal border border-rule">
             4 Live Production Systems
           </span>
         </div>
@@ -116,7 +116,7 @@ export default function LiveProjectsShowcase() {
         {LIVE_PROJECTS.map((project) => (
           <article
             key={project.id}
-            className="group flex flex-col justify-between overflow-hidden rounded-[2px] border border-rule bg-band transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
+            className="group flex flex-col justify-between overflow-hidden rounded-sm border border-rule bg-band transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
           >
             <div data-visual className="relative aspect-[16/10] w-full overflow-hidden border-b border-rule bg-paper">
               <Image
@@ -131,19 +131,19 @@ export default function LiveProjectsShowcase() {
             <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center rounded-[2px] border border-rule bg-paper px-2.5 py-0.5 text-[0.8125rem] font-sans font-medium text-ink-soft">
+                  <span className="inline-flex items-center rounded-sm border border-rule bg-paper px-2.5 py-0.5 text-sm font-sans font-semibold text-ink-soft">
                     {project.badgeText}
                   </span>
-                  <span className="font-mono text-[0.8125rem] font-medium text-teal">
+                  <span className="font-mono text-sm font-semibold text-teal">
                     {project.domain}
                   </span>
                 </div>
 
                 <div className="mb-3">
-                  <h4 className="font-serif text-xl sm:text-2xl font-[560] text-ink group-hover:text-signal transition-colors">
+                  <h4 className="font-display text-xl sm:text-2xl font-semibold text-ink group-hover:text-signal transition-colors">
                     {project.name}
                   </h4>
-                  <p className="text-[0.8125rem] font-sans font-medium text-ink-soft mt-0.5">
+                  <p className="text-sm font-sans font-semibold text-ink-soft mt-0.5">
                     {project.tagline}
                   </p>
                 </div>
@@ -156,30 +156,30 @@ export default function LiveProjectsShowcase() {
               <div>
                 <div className="grid grid-cols-2 gap-3 border-t border-rule pt-4 pb-3">
                   <div className="border-r border-rule pr-3">
-                    <span className="block text-[0.8125rem] font-sans text-ink-soft">
+                    <span className="block text-sm font-sans text-ink-soft">
                       {project.metric1Label}
                     </span>
-                    <span className="font-serif text-base font-semibold text-ink tabular-nums">
+                    <span className="font-display text-[1.0625rem] font-semibold text-ink tabular-nums">
                       {project.metric1Val}
                     </span>
                   </div>
                   <div className="pl-1">
-                    <span className="block text-[0.8125rem] font-sans text-ink-soft">
+                    <span className="block text-sm font-sans text-ink-soft">
                       {project.metric2Label}
                     </span>
-                    <span className="font-serif text-base font-semibold text-ink tabular-nums">
+                    <span className="font-display text-[1.0625rem] font-semibold text-ink tabular-nums">
                       {project.metric2Val}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 border-t border-rule pt-3 mt-1 text-[0.8125rem] font-sans">
+                <div className="flex items-center justify-between gap-3 border-t border-rule pt-3 mt-1 text-sm font-sans">
                   <a
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit ${project.name} at ${project.domain}`}
-                    className="inline-flex items-center gap-1.5 font-medium text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal transition-colors"
+                    className="inline-flex items-center gap-1.5 font-semibold text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal transition-colors"
                   >
                     <span>Launch App</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import {
   ExternalLink,
   TrendingUp,
@@ -19,14 +20,15 @@ import { formatDate } from '@/lib/utils';
 const ResumeWidget = () => {
   return (
     <div className="border-t border-rule py-4">
-      <a 
-        href="/Ashif_Ahmed_Shuvo_Resume.pdf" 
+      <Link
+        href="/Ashif_Ahmed_Shuvo_Resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center gap-2 w-full py-3 rounded-[2px] border-2 border-signal text-signal font-bold hover:bg-signal hover:text-paper transition-all "
+        prefetch={false}
+        className="flex items-center justify-center gap-2 w-full rounded-full border border-signal px-[22px] py-[11px] text-[1.0625rem] tracking-[-0.022em] text-signal hover:bg-signal/5 transition-colors active:scale-[0.95]"
       >
         View Resume <FileText className="w-4 h-4" />
-      </a>
+      </Link>
     </div>
   );
 };
@@ -37,7 +39,7 @@ const BlueskyWidget = () => {
 
   if (remote.status === 'pending') {
     return (
-      <p className="border-t border-rule py-4 text-[0.8125rem] text-ink-soft" role="status">
+      <p className="border-t border-rule py-4 text-sm text-ink-soft" role="status">
         Loading recent posts…
       </p>
     );
@@ -49,7 +51,7 @@ const BlueskyWidget = () => {
   return (
     <div className="border-t border-rule py-4">
       <div className="flex items-center justify-between mb-3">
-        <h2 className="datum flex items-center gap-2 text-signal">
+        <h2 className="datum flex items-center gap-2 text-ink">
           <TrendingUp className="w-4 h-4" aria-hidden="true" /> Recent posts
         </h2>
         <a
@@ -64,10 +66,10 @@ const BlueskyWidget = () => {
       <div className="space-y-3">
         {posts.map((post) => (
           <div key={post.cid} className="border-b border-rule last:border-0 pb-2 last:pb-0">
-            <p className="text-[0.8125rem] text-ink line-clamp-2 mb-1">
+            <p className="text-sm text-ink line-clamp-2 mb-1">
               <PostText text={post.text} />
             </p>
-            <div className="flex items-center justify-between text-[0.8125rem] text-ink-soft">
+            <div className="flex items-center justify-between text-sm text-ink-soft">
               <span>{formatDate(post.createdAt, 'short')}</span>
               <span className="flex items-center gap-1"><MessageSquare className="w-3 h-3" aria-hidden="true" /> {post.replyCount}</span>
             </div>
@@ -78,7 +80,7 @@ const BlueskyWidget = () => {
         href={`https://bsky.app/profile/${HANDLE}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 block text-center py-1.5 text-[0.8125rem] font-bold text-signal bg-signal-wash rounded-[2px] hover:bg-signal-wash transition-all"
+        className="mt-3 block text-center rounded-full border border-signal px-[22px] py-[11px] text-[1.0625rem] tracking-[-0.022em] text-signal hover:bg-signal/5 transition-colors active:scale-[0.95]"
       >
         Follow on Bluesky
       </a>

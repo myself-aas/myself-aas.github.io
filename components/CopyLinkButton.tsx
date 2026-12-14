@@ -84,7 +84,7 @@ export default function CopyLinkButton({ url, className = '' }: CopyLinkButtonPr
         </Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner sideOffset={6}>
-            <Tooltip.Popup className="rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1 text-[12px] font-sans text-[var(--color-foreground)] shadow-md">
+            <Tooltip.Popup className="rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1 text-[12px] font-sans text-[var(--color-foreground)]">
               Copy article link to clipboard
             </Tooltip.Popup>
           </Tooltip.Positioner>

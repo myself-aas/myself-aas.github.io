@@ -3,10 +3,11 @@ import type { Metadata } from 'next';
 /**
  * Single source of truth for canonical URLs and social metadata.
  *
- * The site is published as a GitHub Pages project site, so every absolute URL
- * has to carry the `/me` base path.
+ * The site is published as the GitHub Pages user site at the domain root
+ * (the repository must be named `myself-aas.github.io`), so absolute URLs
+ * carry no path prefix.
  */
-export const SITE_URL = 'https://myself-aas.github.io/me';
+export const SITE_URL = 'https://myself-aas.github.io';
 export const SITE_NAME = 'Ashif Ahmed Shuvo';
 export const SITE_TITLE = 'Ashif Ahmed Shuvo | AI & ML Expert';
 export const SITE_DESCRIPTION =
@@ -21,7 +22,7 @@ type PageIdentity = {
   title: string;
   /** 120-160 characters, unique per page. */
   description: string;
-  /** Route below the `/me` base path, e.g. `/about`. */
+  /** Route below the site root, e.g. `/about`. */
   path: string;
 };
 

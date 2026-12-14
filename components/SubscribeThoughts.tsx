@@ -8,6 +8,7 @@ import { Field } from '@base-ui/react/field';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { useToastManager } from './ui/toast';
+import { subscribeToNewsletter } from '@/lib/newsletter';
 
 export default function SubscribeThoughts() {
   const [email, setEmail] = useState('');
@@ -26,13 +27,8 @@ export default function SubscribeThoughts() {
     setStatus('loading');
     setErrorMessage('');
     try {
-      const res = await fetch('/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, topic: 'research-thoughts' }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
+      const data = await subscribeToNewsletter(email, 'research-thoughts');
+      if (data.success) {
         setStatus('success');
         setEmail('');
         toastManager.add({
@@ -41,7 +37,7 @@ export default function SubscribeThoughts() {
           type: 'success',
         });
       } else {
-        const err = data.error || 'Unable to subscribe right now. Please try again.';
+        const err = data.error;
         setStatus('error');
         setErrorMessage(err);
         toastManager.add({
@@ -63,18 +59,18 @@ export default function SubscribeThoughts() {
   };
 
   return (
-    <div className="my-14 rounded-[2px] border border-rule bg-band p-6 sm:p-8">
+    <div className="my-14 rounded-sm border border-rule bg-band p-6 sm:p-8">
       <div className="max-w-xl mx-auto text-center">
-        <div className="inline-flex items-center gap-1.5 rounded-[2px] bg-signal-wash px-2.5 py-1 text-[0.8125rem] font-sans font-medium text-signal mb-3 border border-signal/20">
+        <div className="inline-flex items-center gap-1.5 rounded-sm bg-signal-wash px-2.5 py-1 text-sm font-sans font-semibold text-signal mb-3 border border-signal/20">
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Research Dispatch</span>
         </div>
 
-        <h3 className="font-serif text-2xl font-[560] text-ink mb-2">
+        <h3 className="font-display text-2xl font-semibold text-ink mb-2">
           Subscribe to New Thoughts
         </h3>
 
-        <p className="text-[0.8125rem] sm:text-sm text-ink-soft leading-relaxed mb-6">
+        <p className="text-sm sm:text-sm text-ink-soft leading-relaxed mb-6">
           Receive occasional field notes, computer vision notes, and agro-meteorological research write-ups directly in your inbox. No spam. Unsubscribe anytime.
         </p>
 
@@ -85,11 +81,11 @@ export default function SubscribeThoughts() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
               role="status"
-              className="flex flex-col items-center justify-center p-4 bg-paper/55 border border-rule rounded-[2px]"
+              className="flex flex-col items-center justify-center p-4 bg-paper/55 border border-rule rounded-sm"
             >
               <CheckCircle2 className="h-8 w-8 text-teal mb-2" aria-hidden="true" />
-              <h4 className="font-serif text-base font-semibold text-ink">Subscription confirmed</h4>
-              <p className="text-[0.8125rem] text-ink-soft mt-1">
+              <h4 className="font-display text-[1.0625rem] font-semibold text-ink">Subscription confirmed</h4>
+              <p className="text-sm text-ink-soft mt-1">
                 Thank you for subscribing. You will be notified when new research notes are published.
               </p>
             </motion.div>
@@ -129,7 +125,7 @@ export default function SubscribeThoughts() {
                 </Button>
               </div>
               {status === 'error' && (
-                <p role="status" className="flex items-center justify-center gap-1.5 text-[0.8125rem] text-signal">
+                <p role="status" className="flex items-center justify-center gap-1.5 text-sm text-signal">
                   <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{errorMessage}</span>
                 </p>

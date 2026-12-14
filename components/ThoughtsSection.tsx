@@ -99,7 +99,7 @@ export default function ThoughtsSection({
           </div>
 
           {/* Tag Filters & Results Counter */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-rule/40 text-[0.8125rem]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-rule/40 text-sm">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-ink-soft font-sans flex items-center gap-1 mr-1">
                 <Filter className="h-3.5 w-3.5 text-signal" aria-hidden="true" /> Tags:
@@ -115,7 +115,7 @@ export default function ThoughtsSection({
                   <Toggle
                     key={tag}
                     value={tag}
-                    className="rounded-[2px] border border-rule/70 bg-band px-2.5 py-1 text-[0.8125rem] font-sans text-ink-soft transition-colors cursor-pointer hover:border-signal hover:text-ink data-[pressed]:border-signal data-[pressed]:bg-signal data-[pressed]:text-paper data-[pressed]:font-semibold"
+                    className="rounded-sm border border-rule/70 bg-band px-2.5 py-1 text-sm font-sans text-ink-soft transition-colors cursor-pointer hover:border-signal hover:text-ink data-[pressed]:border-signal data-[pressed]:bg-signal data-[pressed]:text-paper data-[pressed]:font-semibold"
                   >
                     {tag === 'All' ? 'All' : `#${tag}`}
                   </Toggle>
@@ -123,7 +123,7 @@ export default function ThoughtsSection({
               </ToggleGroup>
             </div>
 
-            <div className="text-[0.8125rem] font-mono text-ink-soft">
+            <div className="text-sm font-mono text-ink-soft">
               Showing {filteredThoughts.length} of {thoughts.length} articles
             </div>
           </div>
@@ -132,10 +132,10 @@ export default function ThoughtsSection({
 
       {/* Results List or Empty State */}
       {displayedThoughts.length === 0 ? (
-        <div className="rounded-[2px] border border-rule bg-band p-8 text-center text-ink-soft space-y-3 my-6">
+        <div className="rounded-sm border border-rule bg-band p-8 text-center text-ink-soft space-y-3 my-6">
           <Sparkles className="h-8 w-8 text-signal/60 mx-auto" aria-hidden="true" />
-          <p className="text-base text-ink font-serif font-medium">No research articles match your query</p>
-          <p className="text-[0.8125rem] text-ink-soft max-w-md mx-auto leading-relaxed">
+          <p className="text-[1.0625rem] text-ink font-display font-semibold">No research articles match your query</p>
+          <p className="text-sm text-ink-soft max-w-md mx-auto leading-relaxed">
             {searchQuery
               ? `No results found for "${searchQuery}"${
                   selectedTag !== 'All' ? ` under tag "#${selectedTag}"` : ''
@@ -162,7 +162,7 @@ export default function ThoughtsSection({
           {displayedThoughts.map((thought) => (
             <article
               key={thought.slug}
-              className="group relative rounded-[2px] border border-rule bg-band p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
+              className="group relative rounded-sm border border-rule bg-band p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
             >
               <Link
                 href={`/thoughts/${thought.slug}`}
@@ -171,7 +171,7 @@ export default function ThoughtsSection({
               />
 
               <div className="relative z-10 pointer-events-none">
-                <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-ink-soft mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-ink-soft mb-3">
                   <div className="flex items-center gap-3">
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
@@ -200,7 +200,7 @@ export default function ThoughtsSection({
                               e.stopPropagation();
                               setSelectedTag(tag);
                             }}
-                            className={`rounded-[2px] px-2 py-0.5 text-[0.8125rem] font-sans border transition-all ${
+                            className={`rounded-sm px-2 py-0.5 text-sm font-sans border transition-all ${
                               isCurrentFilter
                                 ? 'bg-signal text-paper border-signal font-semibold'
                                 : 'bg-paper text-ink-soft border-rule hover:border-signal hover:text-signal'
@@ -214,7 +214,7 @@ export default function ThoughtsSection({
                   )}
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl font-[560] leading-snug text-ink group-hover:text-signal transition-colors mb-2">
+                <h3 className="font-display text-xl sm:text-2xl font-semibold leading-snug text-ink group-hover:text-signal transition-colors mb-2">
                   {thought.title}
                 </h3>
 
@@ -224,7 +224,7 @@ export default function ThoughtsSection({
                   </p>
                 )}
 
-                <div className="inline-flex items-center gap-1.5 text-[0.8125rem] font-sans font-medium text-signal group-hover:underline">
+                <div className="inline-flex items-center gap-1.5 text-sm font-sans font-semibold text-signal group-hover:underline">
                   Read article <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
               </div>

@@ -72,6 +72,20 @@ The build log prints `[orcid] read N works from 0009-0003-5734-1519` on success.
    ```
    Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
+## 🌐 Deployment (GitHub Pages)
+
+Pushes to `main` trigger `.github/workflows/deploy.yml`, which runs a static
+export (`output: 'export'`, written to `out/`) and publishes it with GitHub
+Actions to [myself-aas.github.io](https://myself-aas.github.io/).
+
+- The site is served at the domain root, which GitHub Pages only does for a
+  repository named `myself-aas.github.io` (the user-site naming rule), so the
+  build sets no base path — a plain `npm run build` is the deployable build.
+- The export has no API runtime. Newsletter forms call
+  `NEXT_PUBLIC_NEWSLETTER_WEBHOOK_URL` (a repository variable in CI) directly
+  from the browser; without it they confirm optimistically, as the old API
+  route did when no provider keys were configured.
+
 ## 📂 Project Structure
 
 - `app/`: Next.js App Router pages and layouts.

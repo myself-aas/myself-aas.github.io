@@ -26,35 +26,18 @@ function loadMermaid(): Promise<MermaidApi> {
     return window.__mermaidLoaderPromise;
   }
 
-  window.__mermaidLoaderPromise = new Promise<MermaidApi>((resolve, reject) => {
-    const existing = document.querySelector<HTMLScriptElement>('script[data-mermaid-vendor="true"]');
-    if (existing) {
-      existing.addEventListener('load', () => {
-        if (window.mermaid) resolve(window.mermaid);
-        else reject(new Error('Mermaid global unavailable after load'));
-      });
-      existing.addEventListener('error', () => reject(new Error('Failed to load Mermaid script')));
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = '/api/vendor/mermaid/';
-    script.async = true;
-    script.dataset.mermaidVendor = 'true';
-    script.onload = () => {
-      if (window.mermaid) {
-        resolve(window.mermaid);
-      } else {
-        window.__mermaidLoaderPromise = undefined;
-        reject(new Error('Mermaid global unavailable after load'));
-      }
-    };
-    script.onerror = () => {
+  // Lazy-load mermaid through the bundler: the site is a static GitHub Pages
+  // export, so there is no API route to vendor the script at runtime.
+  window.__mermaidLoaderPromise = import('mermaid')
+    .then((mod) => {
+      const mermaid = mod.default as unknown as MermaidApi;
+      window.mermaid = mermaid;
+      return mermaid;
+    })
+    .catch((err) => {
       window.__mermaidLoaderPromise = undefined;
-      reject(new Error('Failed to load Mermaid script'));
-    };
-    document.head.appendChild(script);
-  });
+      throw err;
+    });
 
   return window.__mermaidLoaderPromise;
 }
@@ -90,23 +73,23 @@ export default function MermaidDiagram({ chart }: MermaidDiagramProps) {
           themeVariables: isDark
             ? {
                 darkMode: true,
-                background: '#262624',
-                primaryColor: '#d97757',
-                primaryTextColor: '#c3c0b6',
-                primaryBorderColor: '#d97757',
-                lineColor: '#52514a',
-                secondaryColor: '#9c87f5',
-                tertiaryColor: '#b05730',
+                background: '#1d1d1f',
+                primaryColor: '#2997ff',
+                primaryTextColor: '#ffffff',
+                primaryBorderColor: '#2997ff',
+                lineColor: '#48484a',
+                secondaryColor: '#5ac8fa',
+                tertiaryColor: '#ff9f0a',
               }
             : {
                 darkMode: false,
-                background: '#faf9f5',
-                primaryColor: '#c96442',
-                primaryTextColor: '#3d3929',
-                primaryBorderColor: '#c96442',
-                lineColor: '#b4b2a7',
-                secondaryColor: '#9c87f5',
-                tertiaryColor: '#b05730',
+                background: '#ffffff',
+                primaryColor: '#0066cc',
+                primaryTextColor: '#1d1d1f',
+                primaryBorderColor: '#0066cc',
+                lineColor: '#d2d2d7',
+                secondaryColor: '#2997ff',
+                tertiaryColor: '#ff9500',
               },
         });
 
@@ -134,9 +117,9 @@ export default function MermaidDiagram({ chart }: MermaidDiagramProps) {
 
   if (error) {
     return (
-      <div className="my-6 rounded-[14px] border border-[var(--color-border)] bg-[var(--color-card)] p-4 text-xs text-[var(--color-muted-foreground)]">
-        <div className="font-mono text-[11px] text-[var(--color-brand-primary)] uppercase mb-2">Diagram Flowchart</div>
-        <pre className="overflow-x-auto font-mono text-[11px] leading-relaxed text-[var(--color-foreground)]">{chart}</pre>
+      <div className="my-6 rounded-[18px] border border-[var(--color-border)] bg-[var(--color-card)] p-4 text-xs text-[var(--color-muted-foreground)]">
+        <div className="font-mono text-xs text-[var(--color-brand-primary)] uppercase mb-2">Diagram Flowchart</div>
+        <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-[var(--color-foreground)]">{chart}</pre>
       </div>
     );
   }
@@ -144,7 +127,7 @@ export default function MermaidDiagram({ chart }: MermaidDiagramProps) {
   return (
     <div
       ref={wrapperRef}
-      className="my-6 flex justify-center overflow-x-auto rounded-[18px] border border-[var(--color-border)] bg-[var(--color-card)] p-6 shadow-xs"
+      className="my-6 flex justify-center overflow-x-auto rounded-[18px] border border-[var(--color-border)] bg-[var(--color-card)] p-6"
     >
       {svg ? (
         <div

@@ -3,6 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import Link from 'next/link';
 import { motion } from 'motion/react';
 import { Send, CheckCircle2, FileText } from 'lucide-react';
 import { useState } from 'react';
@@ -64,7 +65,7 @@ export default function Contact() {
 
   return (
     <motion.div transition={{ duration: 0.5 }}>
-      <div className="rounded-[2px] border border-rule bg-band p-8">
+      <div className="rounded-sm border border-rule bg-band p-8">
         {isSuccess ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -73,7 +74,7 @@ export default function Contact() {
             role="status"
           >
             <CheckCircle2 className="mb-4 h-16 w-16 text-teal" aria-hidden="true" />
-            <h2 className="mb-2 text-2xl font-bold text-ink">Message Sent</h2>
+            <h2 className="mb-2 text-2xl font-semibold text-ink">Message Sent</h2>
             <p className="text-ink-soft">Thank you for reaching out. I&apos;ll get back to you soon.</p>
           </motion.div>
         ) : (
@@ -92,7 +93,7 @@ export default function Contact() {
             />
 
             <Field.Root name="name">
-              <Field.Label htmlFor="name" className="mb-2 block text-sm font-medium text-ink">
+              <Field.Label htmlFor="name" className="mb-2 block text-sm font-semibold text-ink">
                 Name
               </Field.Label>
               <Input
@@ -104,13 +105,13 @@ export default function Contact() {
                 className="p-3"
                 placeholder="Dr. Rahman"
               />
-              <Field.Error match={Boolean(errors.name)} className="mt-1 text-sm text-signal">
+              <Field.Error match={Boolean(errors.name)} className="mt-1 text-sm text-destructive">
                 {errors.name?.message}
               </Field.Error>
             </Field.Root>
 
             <Field.Root name="email">
-              <Field.Label htmlFor="email" className="mb-2 block text-sm font-medium text-ink">
+              <Field.Label htmlFor="email" className="mb-2 block text-sm font-semibold text-ink">
                 Email
               </Field.Label>
               <Input
@@ -123,13 +124,13 @@ export default function Contact() {
                 className="p-3"
                 placeholder="researcher@university.edu"
               />
-              <Field.Error match={Boolean(errors.email)} className="mt-1 text-sm text-signal">
+              <Field.Error match={Boolean(errors.email)} className="mt-1 text-sm text-destructive">
                 {errors.email?.message}
               </Field.Error>
             </Field.Root>
 
             <Field.Root name="message">
-              <Field.Label htmlFor="message" className="mb-2 block text-sm font-medium text-ink">
+              <Field.Label htmlFor="message" className="mb-2 block text-sm font-semibold text-ink">
                 Message
               </Field.Label>
               <textarea
@@ -138,16 +139,16 @@ export default function Contact() {
                 rows={5}
                 autoComplete="off"
                 enterKeyHint="send"
-                className="block w-full rounded-[2px] border border-rule bg-paper p-3 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:ring-2 focus:ring-signal focus:border-signal transition-colors"
+                className="block w-full rounded-md border border-rule bg-paper p-4 text-[1.0625rem] tracking-[-0.022em] text-ink placeholder:text-ink-soft focus:outline-none focus:ring-2 focus:ring-signal transition-colors"
                 placeholder="Write your inquiry or research note..."
               />
-              <Field.Error match={Boolean(errors.message)} className="mt-1 text-sm text-signal">
+              <Field.Error match={Boolean(errors.message)} className="mt-1 text-sm text-destructive">
                 {errors.message?.message}
               </Field.Error>
             </Field.Root>
 
             {submitError && (
-              <p role="status" className="rounded-[2px] border border-signal/30 bg-signal-wash px-3.5 py-2.5 text-sm text-signal">
+              <p role="status" className="rounded-sm border border-destructive/30 px-3.5 py-2.5 text-sm text-destructive">
                 {submitError}
               </p>
             )}
@@ -163,14 +164,15 @@ export default function Contact() {
             </Button>
 
             <div className="pt-4 border-t border-rule mt-4">
-              <a
+              <Link
                 href="/Ashif_Ahmed_Shuvo_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-[2px] border border-signal px-5 py-3 text-center font-sans text-[0.875rem] text-signal transition-colors hover:bg-signal hover:text-paper"
+                prefetch={false}
+                className="flex w-full items-center justify-center gap-2 rounded-full border border-signal px-[22px] py-[11px] text-center font-sans text-[1.0625rem] tracking-[-0.022em] text-signal transition-colors hover:bg-signal hover:text-white active:scale-[0.95]"
               >
                 View Full Resume <FileText className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </Form>
         )}

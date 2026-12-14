@@ -3,89 +3,146 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Field record.
+ * Apple design language (DESIGN.md from getdesign.md — "Apple-design-analysis").
  *
- * Paper and ink first; colour is reserved for what it measures. Light theme is
- * a herbarium sheet, not warm cream. Dark theme is a wet field at night. The
- * one saturated accent is the magenta that vegetation turns in a false-colour
- * infrared composite; ochre stands in for soil, teal for water.
+ * A photography-first system: white / parchment / near-black surfaces alternate
+ * as full-bleed tiles, one Action Blue (#0066cc) carries every interactive
+ * signal, SF Pro (Inter off-system) sets all type at 17px body with negative
+ * display tracking, and elevation is a surface change — the only drop-shadow
+ * in the system belongs to product imagery.
+ *
+ * Dark theme is extrapolated from the documented light-dominant system:
+ * ink becomes the canvas, near-black tiles (#272729) become cards, and
+ * Sky Link Blue (#2997ff) takes over every interactive signal.
  */
 :root {
-  --card: #faf9f5;
-  --ring: #c96442;
-  --input: #b4b2a7;
-  --muted: #ede9de;
-  --accent: #e9e6dc;
-  --border: #dad9d4;
-  --radius: 0.5rem;
-  --chart-1: #b05730;
-  --chart-2: #9c87f5;
-  --chart-3: #ded8c4;
-  --chart-4: #dbd3f0;
-  --chart-5: #b4552d;
-  --popover: #ffffff;
-  --primary: #c96442;
-  --sidebar: #f5f4ee;
-  --secondary: #e9e6dc;
-  --background: #faf9f5;
-  --foreground: #3d3929;
-  --destructive: #141413;
-  --sidebar-ring: #b5b5b5;
-  --sidebar-accent: #e9e6dc;
-  --sidebar-border: #ebebeb;
-  --card-foreground: #141413;
-  --sidebar-primary: #c96442;
-  --muted-foreground: #83827d;
-  --accent-foreground: #28261b;
-  --popover-foreground: #28261b;
+  /* Brand & accent — the single interactive color, and its two siblings. */
+  --apple-primary: #0066cc;        /* Action Blue — every interactive element */
+  --apple-focus: #0071e3;          /* Focus Blue — keyboard focus rings */
+  --apple-sky: #2997ff;            /* Sky Link Blue — links on dark surfaces */
+
+  /* Surfaces */
+  --apple-canvas: #ffffff;         /* Pure white — dominant canvas */
+  --apple-parchment: #f5f5f7;      /* Signature off-white — alternating tiles, footer */
+  --apple-pearl: #fafafc;          /* Pearl — ghost button fill */
+  --apple-tile-1: #272729;         /* Primary near-black tile */
+  --apple-tile-2: #2a2a2c;         /* Micro-step lighter */
+  --apple-tile-3: #252527;         /* Micro-step darker */
+  --apple-black: #000000;          /* True void — global nav, video */
+
+  /* Text & hairlines */
+  --apple-ink: #1d1d1f;            /* Headlines, body, dark utility fill */
+  --apple-muted-80: #333333;       /* Text on pearl surfaces */
+  --apple-muted-48: #7a7a7a;       /* Fine print, disabled */
+  --apple-body-muted: #cccccc;     /* Secondary copy on dark tiles */
+  --apple-hairline: #e0e0e0;       /* 1px borders */
+  --apple-divider: #f0f0f0;        /* Soft ring */
+  --apple-chip: #d2d2d7;           /* Translucent chip base */
+
+  /* Status & data (Apple system colors — not brand accents).
+     Text-safe variants per Apple's accessibility palette; charts use the
+     brighter graphic variants directly. */
+  --apple-green: #248a3d;
+  --apple-orange: #b25000;
+  --apple-red: #d70015;
+
+  /* Referenced directly by components as var(--color-brand-primary) */
+  --color-brand-primary: var(--apple-primary);
+
+  /* Semantic aliases consumed by the token layer below */
+  --card: var(--apple-canvas);
+  --ring: var(--apple-focus);
+  --input: var(--apple-hairline);
+  --muted: var(--apple-parchment);
+  --accent: var(--apple-pearl);
+  --border: var(--apple-hairline);
+  --radius: 8px;
+  --chart-1: #0066cc;
+  --chart-2: #2997ff;
+  --chart-3: #7a7a7a;
+  --chart-4: #d2d2d7;
+  --chart-5: #ff9500;
+  --popover: var(--apple-canvas);
+  --primary: var(--apple-primary);
+  --primary-focus: var(--apple-focus);
+  --signal-deep: var(--apple-focus);   /* hover step of the single accent */
+  --sidebar: var(--apple-parchment);
+  --secondary: var(--apple-pearl);
+  --background: var(--apple-canvas);
+  --foreground: var(--apple-ink);
+  --destructive: var(--apple-red);
+  --sidebar-ring: var(--apple-focus);
+  --sidebar-accent: var(--apple-pearl);
+  --sidebar-border: var(--apple-hairline);
+  --card-foreground: var(--apple-ink);
+  --sidebar-primary: var(--apple-primary);
+  --muted-foreground: var(--apple-muted-48);
+  --accent-foreground: var(--apple-ink);
+  --popover-foreground: var(--apple-ink);
   --primary-foreground: #ffffff;
-  --sidebar-foreground: #3d3d3a;
-  --secondary-foreground: #535146;
+  --sidebar-foreground: var(--apple-ink);
+  --secondary-foreground: var(--apple-muted-80);
   --destructive-foreground: #ffffff;
-  --sidebar-accent-foreground: #343434;
-  --sidebar-primary-foreground: #fbfbfb;
+  --sidebar-accent-foreground: var(--apple-ink);
+  --sidebar-primary-foreground: #ffffff;
+  --teal: var(--apple-green);         /* success / live indicator */
+  --ochre: var(--apple-orange);       /* stars, warm marks */
 }
 
 .dark {
-  --card: #262624;
-  --ring: #d97757;
-  --input: #52514a;
-  --muted: #1b1b19;
-  --accent: #1a1915;
-  --border: #3e3e38;
-  --chart-1: #b05730;
-  --chart-2: #9c87f5;
-  --chart-3: #1a1915;
-  --chart-4: #2f2b48;
-  --chart-5: #b4552d;
-  --popover: #30302e;
-  --primary: #d97757;
-  --sidebar: #1f1e1d;
-  --secondary: #faf9f5;
-  --background: #262624;
-  --foreground: #c3c0b6;
-  --destructive: #ef4444;
-  --sidebar-ring: #b5b5b5;
-  --sidebar-accent: #0f0f0e;
-  --sidebar-border: #ebebeb;
-  --card-foreground: #faf9f5;
-  --sidebar-primary: #343434;
-  --muted-foreground: #b7b5a9;
-  --accent-foreground: #f5f4ee;
-  --popover-foreground: #e5e5e2;
-  --primary-foreground: #ffffff;
-  --sidebar-foreground: #c3c0b6;
-  --secondary-foreground: #30302e;
-  --destructive-foreground: #ffffff;
-  --sidebar-accent-foreground: #c3c0b6;
-  --sidebar-primary-foreground: #fbfbfb;
+  /* Interactive signals brighten for the dark canvas */
+  --apple-primary: #2997ff;
+  --apple-focus: #2997ff;
+  --apple-sky: #2997ff;
+
+  /* The ink becomes the canvas; tiles become cards */
+  --apple-canvas: #1d1d1f;
+  --apple-parchment: #2a2a2c;
+  --apple-pearl: #38383a;
+  --apple-ink: #ffffff;
+  --apple-muted-80: #cccccc;
+  --apple-muted-48: #86868b;
+  --apple-hairline: #3a3a3c;
+  --apple-divider: #3a3a3c;
+  --apple-chip: #48484a;
+  --apple-green: #30d158;
+  --apple-orange: #ff9f0a;
+  --apple-red: #ff453a;
+
+  --card: var(--apple-tile-1);
+  --muted: var(--apple-parchment);
+  --accent: var(--apple-tile-1);
+  --border: var(--apple-hairline);
+  --input: var(--apple-hairline);
+  --popover: var(--apple-tile-1);
+  --background: var(--apple-canvas);
+  --foreground: var(--apple-ink);
+  --muted-foreground: var(--apple-muted-48);
+  --sidebar: var(--apple-parchment);
+  --sidebar-accent: var(--apple-tile-2);
+  --sidebar-border: var(--apple-hairline);
+  --secondary-foreground: var(--apple-body-muted);
+  --accent-foreground: var(--apple-ink);
+  --popover-foreground: var(--apple-ink);
+  --card-foreground: var(--apple-ink);
+  --chart-1: #2997ff;
+  --chart-2: #5ac8fa;
+  --chart-3: #a1a1a6;
+  --chart-4: #48484a;
+  --chart-5: #ff9f0a;
+  --signal-deep: #529bff;
 
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
+  /*
+   * SF Pro with Inter as the documented off-system substitute:
+   * Apple platforms resolve -apple-system to the real SF Pro; everyone
+   * else falls through to Inter Variable before the generic system stack.
+   */
+  --font-display: -apple-system, "SF Pro Display", "SF Pro Text", "Inter Variable", Inter, system-ui, sans-serif;
+  --font-sans: -apple-system, "SF Pro Text", "SF Pro Display", "Inter Variable", Inter, system-ui, sans-serif;
 
   --color-card: var(--card);
   --color-ring: var(--ring);
@@ -121,6 +178,16 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
 
+  /* Named surfaces from the Apple token set */
+  --color-parchment: var(--apple-parchment);
+  --color-pearl: var(--apple-pearl);
+  --color-tile: var(--apple-tile-1);
+  --color-tile-2: var(--apple-tile-2);
+  --color-sky: var(--apple-sky);
+  --color-hairline: var(--apple-hairline);
+  --color-divider: var(--apple-divider);
+  --color-chip: var(--apple-chip);
+
   /* Legacy token aliases for backward compatibility */
   --color-paper: var(--background);
   --color-band: var(--muted);
@@ -129,11 +196,20 @@
   --color-rule: var(--border);
 
   --color-signal: var(--primary);
-  --color-signal-deep: var(--chart-1);
+  --color-signal-deep: var(--signal-deep);
   --color-signal-wash: var(--accent);
 
-  --color-ochre: var(--chart-5);
-  --color-teal: var(--chart-2);
+  --color-ochre: var(--ochre);
+  --color-teal: var(--teal);
+
+  /* Radius grammar: 0 tiles → 5 xs → 8 utility → 11 pearl → 18 cards → pill */
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 18px;
+  --radius-xl: 18px;
+
+  /* The one drop-shadow in the system — product imagery only */
+  --shadow-product: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
 }
 
 @layer base {
@@ -145,10 +221,11 @@
   body {
     background-color: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-serif);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    font-optical-sizing: auto;
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* body runs at 17px, not 16px */
+    line-height: 1.47;
+    letter-spacing: -0.022em; /* -0.374px at 17px */
+    font-feature-settings: "ss03";
     font-variant-numeric: lining-nums;
     -webkit-font-smoothing: antialiased;
   }
@@ -157,10 +234,10 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
-    font-weight: 560;
-    letter-spacing: -0.012em;
-    line-height: 1.08;
+    font-family: var(--font-display);
+    font-weight: 600; /* the ladder is 300 / 400 / 600 / 700 — no 500 */
+    letter-spacing: -0.012em; /* the signature "Apple tight" display tracking */
+    line-height: 1.1;
     text-wrap: balance;
   }
 
@@ -174,13 +251,12 @@
 
   ::selection {
     background: var(--color-signal);
-    color: var(--color-paper);
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-signal);
-    outline-offset: 3px;
-    border-radius: 2px;
+    outline: 2px solid var(--color-ring); /* Focus Blue */
+    outline-offset: 2px;
   }
 
   input,
@@ -188,6 +264,8 @@
   select,
   button {
     font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    letter-spacing: -0.022em;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -216,12 +294,12 @@
     border-top: 1px solid var(--color-rule);
   }
 
-  /* Field labels and data rows. */
+  /* Field labels and data rows — caption scale (14px / 1.43 / -0.224px). */
   .datum {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    line-height: 1.45;
-    letter-spacing: 0.005em;
+    font-size: 0.875rem;
+    line-height: 1.43;
+    letter-spacing: -0.016em;
     color: var(--color-ink-soft);
     font-variant-numeric: tabular-nums lining-nums;
   }
@@ -232,14 +310,28 @@
     letter-spacing: -0.01em;
   }
 
-  /* Prose measure: 66 characters, the shortest comfortable serif line. */
+  /* Prose measure: 66 characters, the shortest comfortable line. */
   .measure {
     max-width: 66ch;
   }
 
+  /* Inline text link at body size (the `text-link` component). */
   .rail-link {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
-    letter-spacing: 0.01em;
+    font-size: 1.0625rem;
+    line-height: 1.47;
+    letter-spacing: -0.022em;
+  }
+
+  /* The single system shadow — product imagery resting on a surface only. */
+  .shadow-product {
+    box-shadow: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
+  }
+
+  /* Frosted parchment used by sticky bars (sub-nav grammar). */
+  .frosted {
+    background-color: color-mix(in srgb, var(--apple-parchment) 80%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
 }

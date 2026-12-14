@@ -1,7 +1,7 @@
 import type {Metadata, Viewport} from 'next';
+import '@fontsource-variable/inter'; // Inter stands in for SF Pro off-Apple platforms (DESIGN.md)
 import './globals.css'; // Global styles
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { sans, serif } from './fonts';
 import MainLayout from '@/components/MainLayout';
 import JsonLd from '@/components/JsonLd';
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/seo';
@@ -58,14 +58,14 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf9f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#262624' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#1d1d1f' },
   ],
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <JsonLd nodes={[personSchema, websiteSchema]} />
       </head>

@@ -48,18 +48,18 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
     <>
       {/* Featured Live Web Applications Banner - Only show on full projects page (!limit) */}
       {!limit && (
-        <section className="mb-10 rounded-[2px] border border-rule bg-band/50 p-6">
+        <section className="mb-10 rounded-sm border border-rule bg-band/50 p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4 border-b border-rule/60 pb-3">
             <div>
-              <h2 className="font-serif text-lg font-[560] text-ink flex items-center gap-2">
+              <h2 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
                 <Radio className="h-4 w-4 text-teal" aria-hidden="true" />
                 <span>Live Web Applications</span>
               </h2>
-              <p className="text-[0.8125rem] text-ink-soft mt-0.5">
+              <p className="text-sm text-ink-soft mt-0.5">
                 Deployed production systems and active web platforms
               </p>
             </div>
-            <span className="rounded-[2px] bg-band px-2.5 py-1 text-[0.8125rem] font-sans font-medium text-teal border border-rule">
+            <span className="rounded-sm bg-band px-2.5 py-1 text-sm font-sans font-semibold text-teal border border-rule">
               4 Production Apps Online
             </span>
           </div>
@@ -71,25 +71,25 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                 href={liveApp.homepage || liveApp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-[2px] border border-rule bg-band p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
+                className="group flex flex-col justify-between rounded-sm border border-rule bg-band p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-1 text-[0.8125rem] font-mono text-teal mb-1.5">
-                    <span className="font-medium truncate">
+                  <div className="flex items-center justify-between gap-1 text-sm font-mono text-teal mb-1.5">
+                    <span className="font-semibold truncate">
                       {liveApp.domainName}
                     </span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
                   </div>
-                  <h3 className="font-serif text-sm font-[560] text-ink group-hover:text-signal transition-colors line-clamp-1">
+                  <h3 className="font-display text-sm font-semibold text-ink group-hover:text-signal transition-colors line-clamp-1">
                     {liveApp.name}
                   </h3>
-                  <p className="text-[0.8125rem] text-ink-soft line-clamp-2 mt-1 leading-relaxed">
+                  <p className="text-sm text-ink-soft line-clamp-2 mt-1 leading-relaxed">
                     {liveApp.description}
                   </p>
                 </div>
-                <div className="mt-3 pt-2 border-t border-rule/40 flex items-center justify-between text-[0.8125rem] text-ink-soft">
+                <div className="mt-3 pt-2 border-t border-rule/40 flex items-center justify-between text-sm text-ink-soft">
                   <span className="font-mono text-signal">{liveApp.language}</span>
-                  <span className="font-medium text-ink group-hover:text-signal transition-colors">
+                  <span className="font-semibold text-ink group-hover:text-signal transition-colors">
                     Launch App
                   </span>
                 </div>
@@ -133,7 +133,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
             <Toggle
               key={lang}
               value={lang}
-              className="rounded-[2px] px-3.5 py-1 text-[0.8125rem] font-medium transition-colors border border-rule bg-band text-ink hover:border-ink cursor-pointer data-[pressed]:bg-signal data-[pressed]:text-paper data-[pressed]:border-transparent"
+              className="rounded-sm px-3.5 py-1 text-sm font-semibold transition-colors border border-rule bg-band text-ink hover:border-ink cursor-pointer data-[pressed]:bg-signal data-[pressed]:text-paper data-[pressed]:border-transparent"
             >
               {lang}
             </Toggle>
@@ -161,11 +161,11 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
               }}
               role="button"
               tabIndex={0}
-              className="group flex cursor-pointer flex-col justify-between rounded-[2px] border border-rule bg-band p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
+              className="group flex cursor-pointer flex-col justify-between rounded-sm border border-rule bg-band p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <h3 className="flex items-center gap-2 font-serif text-lg font-[560] text-ink group-hover:text-signal transition-colors">
+                  <h3 className="flex items-center gap-2 font-display text-lg font-semibold text-ink group-hover:text-signal transition-colors">
                     <Github className="h-4 w-4 shrink-0 text-ink-soft" aria-hidden="true" />
                     <span className="line-clamp-1">{project.name}</span>
                   </h3>
@@ -175,7 +175,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="shrink-0 rounded-[2px] bg-paper px-2 py-0.5 text-[0.8125rem] font-mono font-medium text-teal border border-rule flex items-center gap-1 hover:border-teal transition-colors"
+                      className="shrink-0 rounded-sm bg-paper px-2 py-0.5 text-sm font-mono font-semibold text-teal border border-rule flex items-center gap-1 hover:border-teal transition-colors"
                       title={`Visit ${project.homepage}`}
                     >
                       <Globe className="h-3.5 w-3.5" aria-hidden="true" />
@@ -184,7 +184,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                   )}
                 </div>
 
-                <p className="text-[0.8125rem] text-ink-soft line-clamp-3 leading-relaxed mb-4">
+                <p className="text-sm text-ink-soft line-clamp-3 leading-relaxed mb-4">
                   {project.description || 'No description provided.'}
                 </p>
 
@@ -193,13 +193,13 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                     {project.topics.slice(0, 3).map((topic) => (
                       <span
                         key={topic}
-                        className="rounded-[2px] bg-signal-wash px-2 py-0.5 text-[0.8125rem] font-sans font-medium text-signal border border-signal/20"
+                        className="rounded-sm bg-signal-wash px-2 py-0.5 text-sm font-sans font-semibold text-signal border border-signal/20"
                       >
                         {topic}
                       </span>
                     ))}
                     {project.topics.length > 3 && (
-                      <span className="rounded-[2px] bg-band px-2 py-0.5 text-[0.8125rem] font-sans text-ink-soft border border-rule">
+                      <span className="rounded-sm bg-band px-2 py-0.5 text-sm font-sans text-ink-soft border border-rule">
                         +{project.topics.length - 3}
                       </span>
                     )}
@@ -207,7 +207,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                 )}
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-rule/60 pt-3 text-[0.8125rem] text-ink-soft">
+              <div className="mt-4 flex items-center justify-between border-t border-rule/60 pt-3 text-sm text-ink-soft">
                 <div className="flex items-center gap-3">
                   {project.stars > 0 && (
                     <span className="flex items-center gap-1">
@@ -236,7 +236,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 text-[0.8125rem] font-sans font-medium text-signal hover:underline"
+                      className="inline-flex items-center gap-1 text-sm font-sans font-semibold text-signal hover:underline"
                     >
                       <span>Live App</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -246,7 +246,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                     <Menu.Trigger
                       type="button"
                       onClick={(e) => e.stopPropagation()}
-                      className="p-1 rounded-[2px] hover:bg-paper text-ink-soft hover:text-ink transition-colors"
+                      className="p-1 rounded-sm hover:bg-paper text-ink-soft hover:text-ink transition-colors"
                       aria-label={`Share ${project.name}`}
                     >
                       <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -255,12 +255,12 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                       <Menu.Positioner side="top" align="end" sideOffset={8} className="z-30">
                         <Menu.Popup
                           onClick={(e) => e.stopPropagation()}
-                          className="w-36 rounded-[2px] border border-rule bg-paper p-1.5 text-ink outline-none"
+                          className="w-36 rounded-sm border border-rule bg-paper p-1.5 text-ink outline-none"
                         >
                           <Menu.LinkItem
                             href={`mailto:?subject=Check out ${project.name}&body=Check out ${project.url}`}
                             closeOnClick
-                            className="flex items-center gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band"
+                            className="flex items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm text-ink outline-none data-[highlighted]:bg-band"
                           >
                             <Mail className="h-3.5 w-3.5" aria-hidden="true" /> Email
                           </Menu.LinkItem>
@@ -271,7 +271,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             closeOnClick
-                            className="flex items-center gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band"
+                            className="flex items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm text-ink outline-none data-[highlighted]:bg-band"
                           >
                             <Linkedin className="h-3.5 w-3.5" aria-hidden="true" /> LinkedIn
                           </Menu.LinkItem>
@@ -297,22 +297,22 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/40 transition-opacity duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
           <Dialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
             {selectedProject && (
-              <Dialog.Popup className="relative w-full max-w-2xl overflow-hidden rounded-[2px] border border-rule bg-paper p-6 z-10 transition-all duration-150 data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:scale-95">
+              <Dialog.Popup className="relative w-full max-w-2xl overflow-hidden rounded-sm border border-rule bg-paper p-6 z-10 transition-all duration-150 data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:scale-95">
                 <div className="flex items-center justify-between border-b border-rule pb-4 mb-4">
                   <div>
-                    <Dialog.Title className="text-xl font-serif font-[560] text-ink flex items-center gap-2">
+                    <Dialog.Title className="text-xl font-display font-semibold text-ink flex items-center gap-2">
                       <Github className="h-5 w-5" aria-hidden="true" />
                       {selectedProject.name}
                     </Dialog.Title>
                     {selectedProject.domainName && (
-                      <div className="flex items-center gap-1.5 text-[0.8125rem] font-mono text-teal mt-1">
+                      <div className="flex items-center gap-1.5 text-sm font-mono text-teal mt-1">
                         <Radio className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{selectedProject.domainName}</span>
                       </div>
                     )}
                   </div>
                   <Dialog.Close
-                    className="rounded-[2px] p-1.5 text-ink-soft hover:bg-band hover:text-ink transition-colors"
+                    className="rounded-sm p-1.5 text-ink-soft hover:bg-band hover:text-ink transition-colors"
                     aria-label="Close project details"
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
@@ -326,14 +326,14 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
 
                   {selectedProject.topics && selectedProject.topics.length > 0 && (
                     <div>
-                      <h4 className="text-[0.8125rem] font-sans uppercase font-semibold text-ink-soft mb-2">
+                      <h4 className="text-sm font-sans uppercase font-semibold text-ink-soft mb-2">
                         Research Domain & Topics
                       </h4>
                       <div className="flex flex-wrap gap-1.5">
                         {selectedProject.topics.map((topic) => (
                           <span
                             key={topic}
-                            className="rounded-[2px] bg-signal-wash px-2.5 py-1 text-[0.8125rem] font-sans font-medium text-signal border border-signal/20"
+                            className="rounded-sm bg-signal-wash px-2.5 py-1 text-sm font-sans font-semibold text-signal border border-signal/20"
                           >
                             {topic}
                           </span>
@@ -342,29 +342,29 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                     </div>
                   )}
 
-                  <div className="flex flex-wrap gap-6 pt-2 border-t border-rule/60 text-[0.8125rem] text-ink-soft">
+                  <div className="flex flex-wrap gap-6 pt-2 border-t border-rule/60 text-sm text-ink-soft">
                     {selectedProject.language && (
                       <div>
-                        <span className="block text-[0.8125rem] font-sans uppercase text-ink-soft mb-0.5">
+                        <span className="block text-sm font-sans uppercase text-ink-soft mb-0.5">
                           Language
                         </span>
-                        <span className="font-mono text-ink font-medium">{selectedProject.language}</span>
+                        <span className="font-mono text-ink font-semibold">{selectedProject.language}</span>
                       </div>
                     )}
                     {selectedProject.stars > 0 && (
                       <div>
-                        <span className="block text-[0.8125rem] font-sans uppercase text-ink-soft mb-0.5">
+                        <span className="block text-sm font-sans uppercase text-ink-soft mb-0.5">
                           Stars
                         </span>
-                        <span className="font-mono text-ink font-medium">{selectedProject.stars}</span>
+                        <span className="font-mono text-ink font-semibold">{selectedProject.stars}</span>
                       </div>
                     )}
                     {selectedProject.forks > 0 && (
                       <div>
-                        <span className="block text-[0.8125rem] font-sans uppercase text-ink-soft mb-0.5">
+                        <span className="block text-sm font-sans uppercase text-ink-soft mb-0.5">
                           Forks
                         </span>
-                        <span className="font-mono text-ink font-medium">{selectedProject.forks}</span>
+                        <span className="font-mono text-ink font-semibold">{selectedProject.forks}</span>
                       </div>
                     )}
                   </div>
@@ -375,7 +375,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                         href={selectedProject.homepage}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-[2px] bg-signal px-5 py-2.5 text-[0.8125rem] font-sans font-medium text-paper hover:bg-signal-deep transition-colors"
+                        className="inline-flex items-center gap-2 rounded-sm bg-signal px-5 py-2.5 text-sm font-sans font-semibold text-paper hover:bg-signal-deep transition-colors"
                       >
                         <Globe className="h-4 w-4" aria-hidden="true" />
                         <span>Launch Live Web Application</span>
@@ -385,7 +385,7 @@ export default function GitHubProjects({ limit }: { limit?: number }) {
                       href={selectedProject.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-[2px] border border-rule bg-band px-5 py-2.5 text-[0.8125rem] font-sans font-medium text-ink hover:border-signal transition-colors"
+                      className="inline-flex items-center gap-2 rounded-sm border border-rule bg-band px-5 py-2.5 text-sm font-sans font-semibold text-ink hover:border-signal transition-colors"
                     >
                       <Github className="h-4 w-4" aria-hidden="true" />
                       <span>View GitHub Repository</span>

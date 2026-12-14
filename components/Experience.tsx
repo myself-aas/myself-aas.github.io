@@ -165,7 +165,7 @@ export default function Experience({ limit }: { limit?: number }) {
     <motion.div transition={{ duration: 0.5 }} className="space-y-12">
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
         {/* Experience Column */}
-        <div className="sheet-panel rounded-[2px] p-6 sm:p-8">
+        <div className="sheet-panel rounded-[18px] p-6 sm:p-8">
           <h2 className="mb-8 flex items-center gap-3 text-2xl font-semibold text-ink">
             <Briefcase className="h-6 w-6 text-signal" aria-hidden="true" />
             Experience
@@ -173,19 +173,19 @@ export default function Experience({ limit }: { limit?: number }) {
           <div className="space-y-8 border-l-2 border-rule pl-6 dark:border-rule">
             {displayedExperiences.map((item, index) => (
               <div key={index} className="relative">
-                <div className="absolute -left-[33px] top-1 h-4 w-4 rounded-[2px] border-4 border-rule bg-signal"></div>
-                <h3 className="text-lg font-bold text-ink">{item.title}</h3>
-                <div className="mb-1 text-sm font-medium text-signal">
+                <div className="absolute -left-[33px] top-1 h-4 w-4 rounded-sm border-4 border-rule bg-signal"></div>
+                <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                <div className="mb-1 text-sm font-semibold text-signal">
                   {item.organization} {item.location ? `· ${item.location}` : ''}
                 </div>
-                <div className="mb-2 text-[0.8125rem] text-ink-soft">{item.date}</div>
+                <div className="mb-2 text-sm text-ink-soft">{item.date}</div>
                 <p className="mb-3 text-sm leading-relaxed text-ink-soft">{item.description}</p>
                 {item.certificateUrl && (
                   <a
                     href={item.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-signal hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-signal hover:underline"
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     Verified Certificate of Completion
@@ -197,7 +197,7 @@ export default function Experience({ limit }: { limit?: number }) {
         </div>
 
         {/* Education Column */}
-        <div className="sheet-panel rounded-[2px] p-6 sm:p-8">
+        <div className="sheet-panel rounded-[18px] p-6 sm:p-8">
           <h2 className="mb-8 flex items-center gap-3 text-2xl font-semibold text-ink">
             <GraduationCap className="h-6 w-6 text-signal" aria-hidden="true" />
             Education
@@ -205,12 +205,12 @@ export default function Experience({ limit }: { limit?: number }) {
           <div className="space-y-8 border-l-2 border-rule pl-6 dark:border-rule">
             {displayedEducation.map((item, index) => (
               <div key={index} className="relative">
-                <div className="absolute -left-[33px] top-1 h-4 w-4 rounded-[2px] border-4 border-rule bg-signal"></div>
-                <h3 className="text-lg font-bold text-ink">{item.title}</h3>
-                <div className="mb-1 text-sm font-medium text-signal">
+                <div className="absolute -left-[33px] top-1 h-4 w-4 rounded-sm border-4 border-rule bg-signal"></div>
+                <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                <div className="mb-1 text-sm font-semibold text-signal">
                   {item.organization} {item.location ? `· ${item.location}` : ''}
                 </div>
-                <div className="mb-2 text-[0.8125rem] text-ink-soft">{item.date}</div>
+                <div className="mb-2 text-sm text-ink-soft">{item.date}</div>
                 {item.description && (
                   <p className="text-sm leading-relaxed text-ink-soft">{item.description}</p>
                 )}
@@ -224,38 +224,38 @@ export default function Experience({ limit }: { limit?: number }) {
       {!limit && (
         <>
           {/* Achievements & Government Merit Scholarships */}
-          <div className="sheet-panel rounded-[2px] p-6 sm:p-8">
+          <div className="sheet-panel rounded-[18px] p-6 sm:p-8">
             <h2 className="mb-6 flex items-center gap-3 text-xl font-semibold text-ink">
               <Award className="h-6 w-6 text-signal" aria-hidden="true" />
               Honors & Government Merit Scholarships
             </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {achievements.map((item, index) => (
-                <div key={index} className="rounded-[2px] border border-rule bg-band p-4">
+                <div key={index} className="rounded-sm border border-rule bg-band p-4">
                   <div className="mb-2 flex items-center gap-2 text-signal">
                     <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    <span className="text-[0.8125rem] font-semibold uppercase tracking-wider">{item.level}</span>
+                    <span className="text-sm font-semibold uppercase tracking-wider">{item.level}</span>
                   </div>
-                  <h3 className="text-base font-bold text-ink mb-1">{item.title}</h3>
-                  <p className="text-[0.8125rem] text-ink-soft leading-relaxed">{item.description}</p>
+                  <h3 className="text-[1.0625rem] font-semibold text-ink mb-1">{item.title}</h3>
+                  <p className="text-sm text-ink-soft leading-relaxed">{item.description}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Professional Development & Certifications */}
-          <div className="sheet-panel rounded-[2px] p-6 sm:p-8">
+          <div className="sheet-panel rounded-[18px] p-6 sm:p-8">
             <h2 className="mb-6 flex items-center gap-3 text-xl font-semibold text-ink">
               <BookOpen className="h-6 w-6 text-signal" aria-hidden="true" />
               Professional Development & Certifications (14)
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {certifications.map((cert, index) => (
-                <div key={index} className="flex items-start gap-3 rounded-[2px] border border-rule bg-band p-3.5">
+                <div key={index} className="flex items-start gap-3 rounded-sm border border-rule bg-band p-3.5">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-teal mt-0.5" aria-hidden="true" />
                   <div>
-                    <h3 className="text-sm font-medium text-ink leading-tight">{cert.title}</h3>
-                    <p className="text-[0.8125rem] text-ink-soft mt-0.5">
+                    <h3 className="text-sm font-semibold text-ink leading-tight">{cert.title}</h3>
+                    <p className="text-sm text-ink-soft mt-0.5">
                       {cert.provider} {cert.id ? `· ID: ${cert.id}` : ''}
                     </p>
                   </div>
@@ -265,40 +265,40 @@ export default function Experience({ limit }: { limit?: number }) {
           </div>
 
           {/* Leadership & Extracurricular Activities */}
-          <div className="sheet-panel rounded-[2px] p-6 sm:p-8">
+          <div className="sheet-panel rounded-[18px] p-6 sm:p-8">
             <h2 className="mb-6 flex items-center gap-3 text-xl font-semibold text-ink">
               <Users className="h-6 w-6 text-signal" aria-hidden="true" />
               Leadership & Extracurricular Engagement
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {leadershipRoles.map((role, index) => (
-                <div key={index} className="rounded-[2px] border border-rule bg-band p-5">
+                <div key={index} className="rounded-sm border border-rule bg-band p-5">
                   <div className="flex items-center justify-between mb-1">
-                    <h3 className="text-base font-bold text-ink">{role.role}</h3>
-                    <span className="text-[0.8125rem] font-medium text-signal">{role.period}</span>
+                    <h3 className="text-[1.0625rem] font-semibold text-ink">{role.role}</h3>
+                    <span className="text-sm font-semibold text-signal">{role.period}</span>
                   </div>
-                  <div className="text-[0.8125rem] font-semibold text-signal-deep mb-2">{role.organization}</div>
-                  <p className="text-[0.8125rem] leading-relaxed text-ink-soft">{role.description}</p>
+                  <div className="text-sm font-semibold text-signal-deep mb-2">{role.organization}</div>
+                  <p className="text-sm leading-relaxed text-ink-soft">{role.description}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Academic References */}
-          <div className="sheet-panel rounded-[2px] p-6 sm:p-8">
+          <div className="sheet-panel rounded-[18px] p-6 sm:p-8">
             <h2 className="mb-6 flex items-center gap-3 text-xl font-semibold text-ink">
               <Mail className="h-6 w-6 text-signal" aria-hidden="true" />
               Academic References
             </h2>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               {academicReferences.map((ref, index) => (
-                <div key={index} className="rounded-[2px] border border-rule bg-band p-5">
-                  <h3 className="text-base font-bold text-ink mb-1">{ref.name}</h3>
-                  <p className="text-[0.8125rem] font-medium text-signal mb-0.5">{ref.title}</p>
-                  <p className="text-[0.8125rem] text-ink-soft mb-3">{ref.institution}, {ref.location}</p>
+                <div key={index} className="rounded-sm border border-rule bg-band p-5">
+                  <h3 className="text-[1.0625rem] font-semibold text-ink mb-1">{ref.name}</h3>
+                  <p className="text-sm font-semibold text-signal mb-0.5">{ref.title}</p>
+                  <p className="text-sm text-ink-soft mb-3">{ref.institution}, {ref.location}</p>
                   <a
                     href={`mailto:${ref.email}`}
-                    className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-signal hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-signal hover:underline"
                   >
                     <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     {ref.email}

@@ -38,8 +38,8 @@ export default function About() {
         transition={{ duration: 0.5 }}
         className="max-w-3xl"
       >
-        <div className={`space-y-6 text-lg text-ink-soft text-ink leading-relaxed font-serif`}>
-          <p className="first-letter:text-5xl first-letter:font-bold first-letter:mr-3 first-letter:float-left first-letter:text-signal">
+        <div className={`space-y-6 text-[1.0625rem] leading-[1.47] text-ink`}>
+          <p className="first-letter:text-5xl first-letter:font-semibold first-letter:mr-3 first-letter:float-left first-letter:text-signal">
             I am an AI & ML expert with a strong foundation in <span className="text-ink font-semibold">Food Engineering</span>, currently advancing my expertise through an M.Sc. in <span className="text-ink font-semibold">AgroMeteorology</span> at Bangladesh Agricultural University. My research is driven by a passion for precision and sustainable agriculture.
           </p>
           <p>
@@ -60,10 +60,10 @@ export default function About() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {highlights.map((item) => (
           <div key={item.title} className="border border-rule bg-band p-6">
-            <div className={`w-12 h-12 rounded-[2px] flex items-center justify-center mb-4 ${item.color}`}>
+            <div className={`w-12 h-12 rounded-sm flex items-center justify-center mb-4 ${item.color}`}>
               <item.icon className="w-6 h-6" />
             </div>
-            <h2 className="text-lg font-bold text-ink mb-2">{item.title}</h2>
+            <h2 className="text-lg font-semibold text-ink mb-2">{item.title}</h2>
             <p className="text-sm text-ink-soft leading-relaxed">{item.text}</p>
           </div>
         ))}

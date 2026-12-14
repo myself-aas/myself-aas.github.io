@@ -27,8 +27,13 @@ jobs:
       - name: Build
         run: npm run build
         env:
+          # The site is the GitHub Pages user site at the domain root
+          # (myself-aas.github.io/), so no NEXT_PUBLIC_BASE_PATH is set.
           # Optional. Public reads need no token; this only raises ORCID's rate limit.
           ORCID_ACCESS_TOKEN: ${{ secrets.ORCID_ACCESS_TOKEN }}
+          # Optional. Repository variable: a JSON-accepting webhook the
+          # newsletter forms call directly (the export has no API runtime).
+          NEXT_PUBLIC_NEWSLETTER_WEBHOOK_URL: ${{ vars.NEXT_PUBLIC_NEWSLETTER_WEBHOOK_URL }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

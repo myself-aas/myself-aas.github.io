@@ -18,7 +18,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         <div className="mx-auto flex min-h-screen w-full max-w-[1440px] justify-center">
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-[2px] focus:border focus:border-signal focus:bg-paper focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:font-medium focus:text-ink"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:border focus:border-signal focus:bg-paper focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:font-semibold focus:text-ink"
           >
             Skip to content
           </a>
@@ -28,7 +28,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
           <main
             id="main-content"
             tabIndex={-1}
-            className="flex w-full min-w-0 max-w-[760px] flex-col border-rule bg-paper pb-14 pt-14 outline-none md:border-x md:pb-0 md:pt-0"
+            className="flex w-full min-w-0 max-w-[760px] flex-col border-rule bg-paper pb-14 pt-11 outline-none md:border-x md:pb-0 md:pt-0"
           >
             <PageTransition>
               {children}
@@ -41,7 +41,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
             <Footer />
           </main>
 
-          <aside className="sticky top-0 hidden h-screen w-[336px] shrink-0 overflow-y-auto border-rule px-6 py-8 lg:block [scrollbar-width:none]">
+          <aside className="sticky top-0 hidden h-screen w-[336px] shrink-0 overflow-y-auto bg-parchment px-6 py-8 lg:block [scrollbar-width:none]">
             <RightSidebar />
           </aside>
         </div>

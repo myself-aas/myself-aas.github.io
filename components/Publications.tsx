@@ -280,7 +280,7 @@ export default function Publications({
 
       {/* Controls: Filter & Sort - Hide if limited */}
       {!limit && (
-        <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:flex-row sheet-panel p-4 rounded-[2px] border border-rule flex-wrap">
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:flex-row sheet-panel p-4 rounded-sm border border-rule flex-wrap">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
               <Filter className="h-4 w-4 text-ink-soft" aria-hidden="true" />
@@ -292,7 +292,7 @@ export default function Publications({
               >
                 <Select.Trigger
                   aria-label="Filter publications by type"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-rule bg-paper px-3 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-signal focus:outline-none"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-paper px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-signal focus:outline-none"
                 >
                   <Select.Value />
                   <Select.Icon className="text-ink-soft">
@@ -301,13 +301,13 @@ export default function Publications({
                 </Select.Trigger>
                 <Select.Portal>
                   <Select.Positioner sideOffset={6} align="start" className="z-30">
-                    <Select.Popup className="min-w-44 rounded-[2px] border border-rule bg-paper p-1 text-ink outline-none">
+                    <Select.Popup className="min-w-44 rounded-sm border border-rule bg-paper p-1 text-ink outline-none">
                       <Select.List>
                         {uniqueTypes.map((type) => (
                           <Select.Item
                             key={type}
                             value={type}
-                            className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                            className="flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-sm text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
                           >
                             <Select.ItemText>{type}</Select.ItemText>
                             <Select.ItemIndicator>
@@ -323,7 +323,7 @@ export default function Publications({
             </div>
 
             <div className="flex items-center gap-2 border-l border-rule pl-4">
-              <span className="text-[0.8125rem] text-ink-soft">Year:</span>
+              <span className="text-sm text-ink-soft">Year:</span>
               <Select.Root
                 value={filterYear}
                 onValueChange={(val) => {
@@ -332,7 +332,7 @@ export default function Publications({
               >
                 <Select.Trigger
                   aria-label="Filter publications by year"
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-rule bg-paper px-3 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-signal focus:outline-none"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-paper px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-signal focus:outline-none"
                 >
                   <Select.Value />
                   <Select.Icon className="text-ink-soft">
@@ -341,13 +341,13 @@ export default function Publications({
                 </Select.Trigger>
                 <Select.Portal>
                   <Select.Positioner sideOffset={6} align="start" className="z-30">
-                    <Select.Popup className="min-w-28 rounded-[2px] border border-rule bg-paper p-1 text-ink outline-none">
+                    <Select.Popup className="min-w-28 rounded-sm border border-rule bg-paper p-1 text-ink outline-none">
                       <Select.List>
                         {uniqueYears.map((year) => (
                           <Select.Item
                             key={year}
                             value={year}
-                            className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                            className="flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-sm text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
                           >
                             <Select.ItemText>{year}</Select.ItemText>
                             <Select.ItemIndicator>
@@ -374,7 +374,7 @@ export default function Publications({
             >
               <Select.Trigger
                 aria-label="Sort publications"
-                className="inline-flex items-center gap-1.5 rounded-[2px] border border-rule bg-paper px-3 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-signal focus:outline-none"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-paper px-3 py-1.5 text-sm font-semibold text-ink transition-colors hover:border-signal focus:outline-none"
               >
                 <Select.Value />
                 <Select.Icon className="text-ink-soft">
@@ -383,11 +383,11 @@ export default function Publications({
               </Select.Trigger>
               <Select.Portal>
                 <Select.Positioner sideOffset={6} align="end" className="z-30">
-                  <Select.Popup className="min-w-48 rounded-[2px] border border-rule bg-paper p-1 text-ink outline-none">
+                  <Select.Popup className="min-w-48 rounded-sm border border-rule bg-paper p-1 text-ink outline-none">
                     <Select.List>
                       <Select.Item
                         value="impactFactor"
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-sm text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
                       >
                         <Select.ItemText>Sort by Impact Factor</Select.ItemText>
                         <Select.ItemIndicator>
@@ -396,7 +396,7 @@ export default function Publications({
                       </Select.Item>
                       <Select.Item
                         value="year"
-                        className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-sm text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
                       >
                         <Select.ItemText>Sort by Year (Newest)</Select.ItemText>
                         <Select.ItemIndicator>
@@ -421,18 +421,18 @@ export default function Publications({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="group relative flex flex-col rounded-[2px] border border-rule bg-band p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal dark:border-rule"
+                className="group relative flex flex-col rounded-[18px] border border-rule bg-band p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal dark:border-rule"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex-1">
-                    <div className="mb-3 flex flex-wrap items-center gap-2 text-[0.8125rem] font-medium">
-                      <span className="inline-flex items-center gap-1 rounded-[2px] bg-signal-wash px-2.5 py-1 text-signal">
+                    <div className="mb-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+                      <span className="inline-flex items-center gap-1 rounded-sm bg-signal-wash px-2.5 py-1 text-signal">
                         <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         {pub.type || 'Publication'}
                       </span>
                       <span className="text-ink-soft dark:text-ink-soft">• {pub.year}</span>
                       {pub.impactFactor && pub.impactFactor > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-[2px] border border-rule bg-paper px-2.5 py-1 text-teal">
+                        <span className="inline-flex items-center gap-1 rounded-sm border border-rule bg-paper px-2.5 py-1 text-teal">
                           IF: {pub.impactFactor}
                         </span>
                       ) : null}
@@ -448,11 +448,11 @@ export default function Publications({
                       </p>
                     )}
                     
-                    <div className="text-sm font-medium text-ink">
+                    <div className="text-sm font-semibold text-ink">
                       {pub.source}
                     </div>
                     {pub.doi && (
-                      <div className="text-[0.8125rem] text-ink-soft dark:text-ink-soft mt-1">
+                      <div className="text-sm text-ink-soft dark:text-ink-soft mt-1">
                         DOI: {pub.doi}
                       </div>
                     )}
@@ -463,7 +463,7 @@ export default function Publications({
                     <Menu.Root>
                       <Menu.Trigger
                         type="button"
-                        className="p-2 text-ink-soft hover:text-teal hover:bg-paper rounded-[2px] transition-colors"
+                        className="p-2 text-ink-soft hover:text-teal hover:bg-paper rounded-sm transition-colors"
                         aria-label={`Cite ${pub.title}`}
                         title="Cite this publication"
                       >
@@ -471,7 +471,7 @@ export default function Publications({
                       </Menu.Trigger>
                       <Menu.Portal>
                         <Menu.Positioner sideOffset={8} align="end" className="z-30">
-                          <Menu.Popup className="w-56 rounded-[2px] border border-rule bg-paper p-2 text-ink outline-none">
+                          <Menu.Popup className="w-56 rounded-sm border border-rule bg-paper p-2 text-ink outline-none">
                             <Menu.Group>
                               <Menu.GroupLabel className="datum mb-1 border-b border-rule px-3 py-2">
                                 Copy Citation
@@ -481,7 +481,7 @@ export default function Publications({
                                   key={format}
                                   closeOnClick={false}
                                   onClick={() => copyCitation(pub, format)}
-                                  className="flex w-full cursor-pointer items-center justify-between rounded-[2px] px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
+                                  className="flex w-full cursor-pointer items-center justify-between rounded-sm px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
                                 >
                                   <span>{format}</span>
                                   {copiedCitation === format ? (
@@ -501,7 +501,7 @@ export default function Publications({
                     <Menu.Root>
                       <Menu.Trigger
                         type="button"
-                        className="p-2 text-ink-soft hover:text-signal hover:bg-signal-wash rounded-[2px] transition-colors"
+                        className="p-2 text-ink-soft hover:text-signal hover:bg-signal-wash rounded-sm transition-colors"
                         aria-label={copiedShareIndex === index ? 'Link Copied' : `Share ${pub.title}`}
                       >
                         {copiedShareIndex === index ? (
@@ -512,7 +512,7 @@ export default function Publications({
                       </Menu.Trigger>
                       <Menu.Portal>
                         <Menu.Positioner sideOffset={8} align="end" className="z-30">
-                          <Menu.Popup className="w-48 rounded-[2px] border border-rule bg-paper p-2 text-ink outline-none">
+                          <Menu.Popup className="w-48 rounded-sm border border-rule bg-paper p-2 text-ink outline-none">
                             <Menu.LinkItem
                               href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
                                 pub.url !== '#' ? pub.url : 'https://myself-aas.vercel.app/publications'
@@ -520,14 +520,14 @@ export default function Publications({
                               target="_blank"
                               rel="noopener noreferrer"
                               closeOnClick
-                              className="flex w-full items-center gap-2 rounded-[2px] px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
+                              className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
                             >
                               <Linkedin className="h-4 w-4 text-signal-deep" aria-hidden="true" /> LinkedIn
                             </Menu.LinkItem>
                             <Menu.Item
                               closeOnClick
                               onClick={() => handleCopyLink(index, pub)}
-                              className="flex w-full cursor-pointer items-center gap-2 rounded-[2px] px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
+                              className="flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
                             >
                               <LinkIcon className="h-4 w-4 text-ink-soft" aria-hidden="true" />{' '}
                               {copiedShareIndex === index ? 'Link Copied' : 'Copy Link'}
@@ -542,13 +542,13 @@ export default function Publications({
                         href={pub.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-[2px] bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-signal hover:text-paper"
+                        className="inline-flex items-center gap-2 rounded-sm bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-signal hover:text-paper"
                       >
                         Read Paper
                         <ExternalLink className="h-4 w-4" />
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-2 rounded-[2px] bg-band px-5 py-2.5 text-sm font-medium text-ink-soft dark:text-ink-soft">
+                      <span className="inline-flex items-center gap-2 rounded-sm bg-band px-5 py-2.5 text-sm font-semibold text-ink-soft dark:text-ink-soft">
                         <FileText className="h-4 w-4" />
                         In Prep
                       </span>

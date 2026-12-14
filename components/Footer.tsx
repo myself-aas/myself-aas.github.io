@@ -13,13 +13,13 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-rule px-5 py-8 md:px-10 text-center">
+    <footer className="mt-auto border-t border-rule bg-parchment px-5 py-16 md:px-10 text-center">
       <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4">
         {POLICIES.map((policy) => (
           <li key={policy.href}>
             <Link
               href={policy.href}
-              className="rail-link text-ink-soft transition-colors hover:text-signal text-[0.8125rem]"
+              className="rail-link text-ink/80 transition-colors hover:text-signal"
             >
               {policy.label}
             </Link>
@@ -27,7 +27,7 @@ export default function Footer() {
         ))}
       </ul>
 
-      <p className="datum text-center max-w-[62ch] mx-auto text-ink-soft mb-6 leading-relaxed">
+      <p className="text-center max-w-[62ch] mx-auto mb-6 text-[0.75rem] leading-[1.4] tracking-[-0.008em] text-ink-soft">
         © {currentYear} Ashif Ahmed Shuvo. All research work, preprints & code assets licensed for open science checkability.
       </p>
 

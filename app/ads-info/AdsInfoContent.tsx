@@ -8,17 +8,17 @@ export default function AdsInfoContent() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="sheet-panel p-8 rounded-[2px] border border-rule"
+      className="sheet-panel p-8 rounded-[18px] border border-rule"
     >
       <div className="space-y-4 text-ink-soft leading-relaxed">
-        <h2 className="text-xl font-bold text-ink mt-8">1. Why there are no ads</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">1. Why there are no ads</h2>
         <p>
           The site exists to document research and to make collaboration easier, not to generate impressions.
           Advertising would mean adding tracking scripts, a consent flow and a privacy notice far heavier than the
           rest of the page, and it would slow down pages that are mostly text.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">2. Outbound links and embeds</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">2. Outbound links and embeds</h2>
         <p>
           Links to GitHub, ORCID, Google Scholar, LinkedIn, Bluesky and publisher websites are there because they are
           the primary sources, not because they pay for placement. None of them currently carries a referral or
@@ -27,7 +27,7 @@ export default function AdsInfoContent() {
           own terms rather than by mine.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">3. If that changes</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">3. If that changes</h2>
         <p>
           Should the site ever carry sponsorship or advertising, this page will say so before anything is shown.
           Sponsored items will be labelled as sponsored in the place where they appear, editorial choices about
@@ -39,7 +39,7 @@ export default function AdsInfoContent() {
           as well as here.
         </p>
 
-        <h2 className="text-xl font-bold text-ink mt-8">4. Related policies</h2>
+        <h2 className="text-xl font-semibold text-ink mt-8">4. Related policies</h2>
         <p>
           The{" "}
           <Link href="/privacy" className="text-signal hover:underline">

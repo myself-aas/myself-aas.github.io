@@ -106,7 +106,7 @@ export function SocialIconBar({
           rel="noopener noreferrer"
           title={`${profile.name} (${profile.handle})`}
           aria-label={`${profile.name} (${profile.handle})`}
-          className={`group relative flex items-center justify-center rounded-[2px] border border-rule/60 bg-band/70 text-ink-soft hover:border-signal hover:bg-signal/15 hover:text-signal transition-all ${containerPadding[size]}`}
+          className={`group relative flex items-center justify-center rounded-sm border border-rule/60 bg-band/70 text-ink-soft hover:border-signal hover:bg-signal/15 hover:text-signal transition-all ${containerPadding[size]}`}
         >
           <SocialIcon id={profile.id} className={`${iconSizes[size]} transition-transform duration-150 group-hover:scale-110`} />
         </a>
@@ -128,13 +128,13 @@ export function SocialProfilesGrid({ profiles = SOCIAL_PROFILES }: { profiles?: 
           target="_blank"
           rel="noopener noreferrer"
           title={`${profile.name} (${profile.handle})`}
-          className="group flex items-center gap-2.5 rounded-[2px] border border-rule/60 bg-band/60 px-3 py-2 transition-all hover:border-signal hover:bg-band hover:shadow-xs"
+          className="group flex items-center gap-2.5 rounded-sm border border-rule/60 bg-band/60 px-3 py-2 transition-all hover:border-signal hover:bg-band"
         >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] bg-paper text-ink-soft border border-rule/50 group-hover:bg-signal group-hover:text-paper group-hover:border-signal transition-colors">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-paper text-ink-soft border border-rule/50 group-hover:bg-signal group-hover:text-paper group-hover:border-signal transition-colors">
             <SocialIcon id={profile.id} className="w-3.5 h-3.5" />
           </span>
           <div className="min-w-0 flex-1">
-            <span className="font-sans text-xs font-medium text-ink block truncate group-hover:text-signal transition-colors">
+            <span className="font-sans text-xs font-semibold text-ink block truncate group-hover:text-signal transition-colors">
               {profile.name}
             </span>
             <span className="font-mono text-[10px] text-ink-soft/80 block truncate">

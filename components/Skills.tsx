@@ -74,10 +74,10 @@ export default function Skills({ limit }: { limit?: number }) {
             key={category.title}
             type="button"
             onClick={() => setSelectedCategory(category)}
-            className="flex w-full text-left cursor-pointer flex-col rounded-[2px] border border-rule bg-band p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal dark:border-rule"
+            className="flex w-full text-left cursor-pointer flex-col rounded-sm border border-rule bg-band p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal dark:border-rule"
           >
-            <div className="mb-4 flex items-center gap-3 text-base font-semibold text-ink">
-              <div className="shrink-0 rounded-[2px] bg-signal-wash p-2 text-signal">
+            <div className="mb-4 flex items-center gap-3 text-[1.0625rem] font-semibold text-ink">
+              <div className="shrink-0 rounded-sm bg-signal-wash p-2 text-signal">
                 {category.icon}
               </div>
               <span className="line-clamp-2 leading-tight">{category.title}</span>
@@ -86,13 +86,13 @@ export default function Skills({ limit }: { limit?: number }) {
               {category.skills.slice(0, 6).map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-[2px] bg-band/50 px-2.5 py-0.5 text-[0.8125rem] font-medium text-ink break-words border border-rule"
+                  className="rounded-sm bg-band/50 px-2.5 py-0.5 text-sm font-semibold text-ink break-words border border-rule"
                 >
                   {skill}
                 </span>
               ))}
               {category.skills.length > 6 && (
-                <span className="rounded-[2px] bg-band/30 px-2.5 py-0.5 text-[0.8125rem] font-medium text-ink-soft dark:text-ink-soft">
+                <span className="rounded-sm bg-band/30 px-2.5 py-0.5 text-sm font-semibold text-ink-soft dark:text-ink-soft">
                   +{category.skills.length - 6} more
                 </span>
               )}
@@ -117,32 +117,32 @@ export default function Skills({ limit }: { limit?: number }) {
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/40 transition-opacity duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
           <Dialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
             {selectedCategory && (
-              <Dialog.Popup className="relative w-full max-w-2xl overflow-hidden rounded-[2px] border border-rule bg-paper dark:border-rule transition-all duration-150 data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:scale-95">
+              <Dialog.Popup className="relative w-full max-w-2xl overflow-hidden rounded-sm border border-rule bg-paper dark:border-rule transition-all duration-150 data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:scale-95">
                 <div className="flex items-center justify-between border-b border-rule px-6 py-4 dark:border-rule">
-                  <Dialog.Title className="text-xl font-bold text-ink flex items-center gap-3">
-                    <span className="rounded-[2px] bg-signal-wash p-2 text-signal">
+                  <Dialog.Title className="text-xl font-semibold text-ink flex items-center gap-3">
+                    <span className="rounded-sm bg-signal-wash p-2 text-signal">
                       {selectedCategory.icon}
                     </span>
                     {selectedCategory.title}
                   </Dialog.Title>
                   <Dialog.Close
                     aria-label="Close skill details"
-                    className="rounded-[2px] p-2 text-ink-soft hover:bg-band hover:text-ink dark:text-ink-soft transition-colors"
+                    className="rounded-sm p-2 text-ink-soft hover:bg-band hover:text-ink dark:text-ink-soft transition-colors"
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
                   </Dialog.Close>
                 </div>
 
                 <div className="p-6">
-                  <Dialog.Description className="text-base text-ink mb-6 font-medium">
+                  <Dialog.Description className="text-[1.0625rem] text-ink mb-6 font-semibold">
                     {selectedCategory.description}
                   </Dialog.Description>
 
                   <div>
-                    <h4 className="mb-4 font-sans text-[0.8125rem] text-ink-soft">Skills & Technologies</h4>
+                    <h4 className="mb-4 font-sans text-sm text-ink-soft">Skills & Technologies</h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedCategory.skills.map(skill => (
-                        <span key={skill} className="rounded-[2px] bg-signal-wash px-4 py-1.5 text-sm font-semibold text-signal border border-rule">
+                        <span key={skill} className="rounded-sm bg-signal-wash px-4 py-1.5 text-sm font-semibold text-signal border border-rule">
                           {skill}
                         </span>
                       ))}
