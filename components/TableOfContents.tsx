@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { ListTree, ChevronDown, ChevronUp, ArrowUp } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { Collapsible } from '@base-ui/react/collapsible';
+import { Progress } from '@base-ui/react/progress';
+import { Button } from './ui/button';
 import type { TocItem } from '@/lib/toc';
 
 interface TableOfContentsProps {
@@ -11,11 +13,10 @@ interface TableOfContentsProps {
 }
 
 export default function TableOfContents({ items, defaultCollapsed = false }: TableOfContentsProps) {
-  const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
+  const [isOpen, setIsOpen] = useState(!defaultCollapsed);
   const [activeId, setActiveId] = useState<string>('');
   const [readingProgress, setReadingProgress] = useState(0);
 
-  // ScrollSpy using IntersectionObserver
   useEffect(() => {
     if (!items || items.length === 0) return;
 
@@ -23,7 +24,6 @@ export default function TableOfContents({ items, defaultCollapsed = false }: Tab
       (entries) => {
         const visibleEntries = entries.filter((entry) => entry.isIntersecting);
         if (visibleEntries.length > 0) {
-          // Select the top-most visible heading
           const topEntry = visibleEntries.reduce((prev, current) => {
             return prev.boundingClientRect.top < current.boundingClientRect.top ? prev : current;
           });
@@ -46,7 +46,6 @@ export default function TableOfContents({ items, defaultCollapsed = false }: Tab
     };
   }, [items]);
 
-  // Track reading progress percentage
   useEffect(() => {
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -80,106 +79,93 @@ export default function TableOfContents({ items, defaultCollapsed = false }: Tab
   };
 
   return (
-    <div className="my-6 sticky top-16 z-20 w-full transition-all duration-200">
-      <nav
-        aria-label="Table of contents"
-        className="overflow-hidden rounded-[2px] border border-rule bg-band/95 backdrop-blur-md shadow-xs transition-colors"
+    <div className="my-6 sticky top-20 z-20 w-full transition-all duration-200">
+      <Collapsible.Root
+        open={isOpen}
+        onOpenChange={setIsOpen}
+        render={<nav aria-label="Table of contents" />}
+        className="overflow-hidden rounded-[14px] border border-[var(--color-border)] bg-[var(--color-card)] shadow-xs transition-colors"
       >
-        {/* Reading Progress Bar */}
-        <div className="h-0.5 w-full bg-rule/30">
-          <div
-            className="h-full bg-signal transition-all duration-150 ease-out"
-            style={{ width: `${readingProgress}%` }}
-          />
-        </div>
+        <Progress.Root value={readingProgress} aria-label="Article reading progress">
+          <Progress.Track className="h-0.5 w-full bg-[var(--color-border)]/40 overflow-hidden">
+            <Progress.Indicator
+              className="h-full bg-[var(--color-brand-primary)] transition-all duration-150 ease-out"
+              style={{ width: `${readingProgress}%` }}
+            />
+          </Progress.Track>
+        </Progress.Root>
 
-        {/* Header Bar */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 bg-band/60">
-          <button
-            type="button"
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            className="group flex flex-1 items-center gap-2 text-left font-sans text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:text-signal focus:outline-none"
-            aria-expanded={!isCollapsed}
+        <div className="flex items-center justify-between px-4 py-3 bg-[var(--color-card)]">
+          <Collapsible.Trigger
+            className="group flex flex-1 items-center gap-2 text-left font-sans text-[12px] font-semibold uppercase tracking-wider text-[var(--color-foreground)] transition-colors hover:text-[var(--color-brand-primary)] focus:outline-none cursor-pointer"
           >
-            <ListTree className="h-4 w-4 text-signal shrink-0" />
+            <ListTree className="h-4 w-4 text-[var(--color-brand-primary)] shrink-0" aria-hidden="true" />
             <span className="flex items-center gap-2">
               <span>Table of Contents</span>
-              <span className="rounded-[2px] bg-paper px-1.5 py-0.5 text-[10px] font-mono text-ink-soft border border-rule/60">
+              <span className="rounded-full bg-[var(--color-secondary)] px-2.5 py-0.5 text-[11px] font-mono text-[var(--color-muted-foreground)] border border-[var(--color-border)]">
                 {items.length} sections
               </span>
             </span>
-          </button>
+          </Collapsible.Trigger>
 
-          <div className="flex items-center gap-1 pl-2">
+          <div className="flex items-center gap-1.5 pl-2">
             {readingProgress > 15 && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="icon"
                 onClick={handleScrollToTop}
                 title="Back to top"
-                className="rounded-[2px] p-1 text-ink-soft hover:bg-paper hover:text-signal transition-colors border border-transparent hover:border-rule"
+                className="p-1 rounded-full hover:bg-[var(--color-secondary)] hover:text-[var(--color-brand-primary)] active:scale-95"
                 aria-label="Scroll back to top"
               >
-                <ArrowUp className="h-3.5 w-3.5" />
-              </button>
+                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button>
             )}
 
-            <button
-              type="button"
-              onClick={() => setIsCollapsed(!isCollapsed)}
-              className="flex items-center justify-center rounded-[2px] p-1 text-ink-soft hover:bg-paper hover:text-signal transition-colors border border-transparent hover:border-rule"
-              aria-label={isCollapsed ? 'Expand table of contents' : 'Collapse table of contents'}
+            <Collapsible.Trigger
+              className="flex items-center justify-center rounded-full p-1.5 text-[var(--color-muted-foreground)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-brand-primary)] transition-colors cursor-pointer active:scale-95"
+              aria-label={isOpen ? 'Collapse table of contents' : 'Expand table of contents'}
             >
-              {isCollapsed ? (
-                <ChevronDown className="h-4 w-4" />
+              {isOpen ? (
+                <ChevronUp className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <ChevronUp className="h-4 w-4" />
+                <ChevronDown className="h-4 w-4" aria-hidden="true" />
               )}
-            </button>
+            </Collapsible.Trigger>
           </div>
         </div>
 
-        {/* Collapsible Section List */}
-        <AnimatePresence initial={false}>
-          {!isCollapsed && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2, ease: 'easeInOut' }}
-              className="border-t border-rule/60 px-3 py-2.5 bg-paper/40 max-h-[55vh] overflow-y-auto"
-            >
-              <ul className="space-y-1 text-xs font-sans">
-                {items.map((item) => {
-                  const isActive = activeId === item.id;
-                  const levelIndent =
-                    item.level === 3 ? 'pl-4' : item.level >= 4 ? 'pl-7' : 'pl-0';
+        <Collapsible.Panel className="overflow-hidden border-t border-[var(--color-border)] px-3 py-3 bg-[var(--color-card)] max-h-[55vh] overflow-y-auto transition-[height,opacity] duration-200 data-[starting-style]:h-0 data-[starting-style]:opacity-0 data-[ending-style]:h-0 data-[ending-style]:opacity-0">
+          <ul className="space-y-1 text-[13px] font-sans">
+            {items.map((item) => {
+              const isActive = activeId === item.id;
+              const levelIndent =
+                item.level === 3 ? 'pl-4' : item.level >= 4 ? 'pl-7' : 'pl-0';
 
-                  return (
-                    <li key={item.id} className={levelIndent}>
-                      <a
-                        href={`#${item.id}`}
-                        onClick={(e) => handleScrollToHeading(item.id, e)}
-                        className={`group flex items-start gap-2 rounded-[2px] px-2 py-1.5 transition-all ${
-                          isActive
-                            ? 'bg-signal/10 font-medium text-signal border-l-2 border-signal -ml-0.5'
-                            : 'text-ink-soft hover:bg-band hover:text-ink hover:border-l-2 hover:border-rule -ml-0.5'
-                        }`}
-                      >
-                        <span
-                          className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
-                            isActive ? 'bg-signal' : 'bg-rule/70 group-hover:bg-ink-soft'
-                          }`}
-                        />
-                        <span className="line-clamp-2 leading-relaxed">{item.text}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
+              return (
+                <li key={item.id} className={levelIndent}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => handleScrollToHeading(item.id, e)}
+                    className={`group flex items-start gap-2 rounded-lg px-2.5 py-1.5 transition-all ${
+                      isActive
+                        ? 'bg-[var(--color-brand-primary)]/10 font-medium text-[var(--color-brand-primary)]'
+                        : 'text-[var(--color-muted-foreground)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-foreground)]'
+                    }`}
+                  >
+                    <span
+                      className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
+                        isActive ? 'bg-[var(--color-brand-primary)]' : 'bg-[var(--color-border)] group-hover:bg-[var(--color-muted-foreground)]'
+                      }`}
+                    />
+                    <span className="line-clamp-2 leading-relaxed">{item.text}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </Collapsible.Panel>
+      </Collapsible.Root>
     </div>
   );
 }

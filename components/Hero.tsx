@@ -35,7 +35,7 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="border-b border-rule">
+    <div className="border-b border-rule" data-enter>
       <div className="px-5 pb-10 pt-8 md:px-10 md:pt-12">
         <div className="flex items-start justify-between gap-8">
           <motion.h1
@@ -120,10 +120,6 @@ export default function Hero() {
           height={120}
           className="h-14 w-full object-contain object-left opacity-70 [filter:grayscale(1)_contrast(1.2)]"
         />
-        <p className="datum mt-2">
-          Commits to public repositories over the last twelve months. The rest of the record is
-          below.
-        </p>
       </div>
     </div>
   );

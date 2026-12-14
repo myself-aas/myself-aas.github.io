@@ -178,14 +178,14 @@ export default function Experience({ limit }: { limit?: number }) {
                 <div className="mb-1 text-sm font-medium text-signal">
                   {item.organization} {item.location ? `· ${item.location}` : ''}
                 </div>
-                <div className="mb-2 text-xs text-ink-soft">{item.date}</div>
+                <div className="mb-2 text-[0.8125rem] text-ink-soft">{item.date}</div>
                 <p className="mb-3 text-sm leading-relaxed text-ink-soft">{item.description}</p>
                 {item.certificateUrl && (
                   <a
                     href={item.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-signal hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-signal hover:underline"
                   >
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     Verified Certificate of Completion
@@ -210,7 +210,7 @@ export default function Experience({ limit }: { limit?: number }) {
                 <div className="mb-1 text-sm font-medium text-signal">
                   {item.organization} {item.location ? `· ${item.location}` : ''}
                 </div>
-                <div className="mb-2 text-xs text-ink-soft">{item.date}</div>
+                <div className="mb-2 text-[0.8125rem] text-ink-soft">{item.date}</div>
                 {item.description && (
                   <p className="text-sm leading-relaxed text-ink-soft">{item.description}</p>
                 )}
@@ -233,11 +233,11 @@ export default function Experience({ limit }: { limit?: number }) {
               {achievements.map((item, index) => (
                 <div key={index} className="rounded-[2px] border border-rule bg-band p-4">
                   <div className="mb-2 flex items-center gap-2 text-signal">
-                    <ShieldCheck className="h-5 w-5 shrink-0" />
-                    <span className="text-xs font-semibold uppercase tracking-wider">{item.level}</span>
+                    <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <span className="text-[0.8125rem] font-semibold uppercase tracking-wider">{item.level}</span>
                   </div>
                   <h3 className="text-base font-bold text-ink mb-1">{item.title}</h3>
-                  <p className="text-xs text-ink-soft leading-relaxed">{item.description}</p>
+                  <p className="text-[0.8125rem] text-ink-soft leading-relaxed">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -252,10 +252,10 @@ export default function Experience({ limit }: { limit?: number }) {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {certifications.map((cert, index) => (
                 <div key={index} className="flex items-start gap-3 rounded-[2px] border border-rule bg-band p-3.5">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-teal mt-0.5" aria-hidden="true" />
                   <div>
                     <h3 className="text-sm font-medium text-ink leading-tight">{cert.title}</h3>
-                    <p className="text-xs text-ink-soft mt-0.5">
+                    <p className="text-[0.8125rem] text-ink-soft mt-0.5">
                       {cert.provider} {cert.id ? `· ID: ${cert.id}` : ''}
                     </p>
                   </div>
@@ -275,10 +275,10 @@ export default function Experience({ limit }: { limit?: number }) {
                 <div key={index} className="rounded-[2px] border border-rule bg-band p-5">
                   <div className="flex items-center justify-between mb-1">
                     <h3 className="text-base font-bold text-ink">{role.role}</h3>
-                    <span className="text-xs font-medium text-signal">{role.period}</span>
+                    <span className="text-[0.8125rem] font-medium text-signal">{role.period}</span>
                   </div>
-                  <div className="text-xs font-semibold text-signal-deep mb-2">{role.organization}</div>
-                  <p className="text-xs leading-relaxed text-ink-soft">{role.description}</p>
+                  <div className="text-[0.8125rem] font-semibold text-signal-deep mb-2">{role.organization}</div>
+                  <p className="text-[0.8125rem] leading-relaxed text-ink-soft">{role.description}</p>
                 </div>
               ))}
             </div>
@@ -294,13 +294,13 @@ export default function Experience({ limit }: { limit?: number }) {
               {academicReferences.map((ref, index) => (
                 <div key={index} className="rounded-[2px] border border-rule bg-band p-5">
                   <h3 className="text-base font-bold text-ink mb-1">{ref.name}</h3>
-                  <p className="text-xs font-medium text-signal mb-0.5">{ref.title}</p>
-                  <p className="text-xs text-ink-soft mb-3">{ref.institution}, {ref.location}</p>
+                  <p className="text-[0.8125rem] font-medium text-signal mb-0.5">{ref.title}</p>
+                  <p className="text-[0.8125rem] text-ink-soft mb-3">{ref.institution}, {ref.location}</p>
                   <a
                     href={`mailto:${ref.email}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-signal hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-signal hover:underline"
                   >
-                    <Mail className="h-3.5 w-3.5" />
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                     {ref.email}
                   </a>
                 </div>

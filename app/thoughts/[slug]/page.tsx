@@ -70,30 +70,30 @@ export default async function ThoughtPage({ params }: Props) {
         <div className="mb-8">
           <Link
             href="/thoughts"
-            className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-signal hover:underline"
+            className="inline-flex items-center gap-1.5 font-sans text-[0.8125rem] font-medium text-signal hover:underline"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to all thoughts
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Back to all thoughts
           </Link>
         </div>
 
         {/* Article Header */}
         <header className="mb-10 border-b border-rule pb-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-soft mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-ink-soft mb-4">
             <div className="flex flex-wrap items-center gap-3">
               <span className="flex items-center gap-1">
-                <BookOpen className="h-3.5 w-3.5 text-signal" />
+                <BookOpen className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
                 <span>Thought</span>
               </span>
               <span>•</span>
               <span className="flex items-center gap-1">
-                <Calendar className="h-3.5 w-3.5" />
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 {formatDate(thought.date, 'long')}
               </span>
               {thought.readingTime && (
                 <>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" />
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                     {thought.readingTime}
                   </span>
                 </>
@@ -119,7 +119,7 @@ export default async function ThoughtPage({ params }: Props) {
               {thought.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-[2px] bg-band px-2.5 py-1 text-xs font-sans text-ink-soft border border-rule"
+                  className="rounded-[2px] bg-band px-2.5 py-1 text-[0.8125rem] font-sans text-ink-soft border border-rule"
                 >
                   #{tag}
                 </span>
@@ -139,7 +139,7 @@ export default async function ThoughtPage({ params }: Props) {
                 <Sparkles className="h-4.5 w-4.5 text-signal" />
                 <span>Related Thoughts</span>
               </h2>
-              <span className="text-xs text-ink-soft">
+              <span className="text-[0.8125rem] text-ink-soft">
                 Suggested based on matching research tags
               </span>
             </div>
@@ -151,17 +151,17 @@ export default async function ThoughtPage({ params }: Props) {
                   <Link
                     key={related.slug}
                     href={`/thoughts/${related.slug}`}
-                    className="group flex flex-col justify-between rounded-[2px] border border-rule bg-band/40 p-4 transition-all hover:border-signal hover:bg-band hover:shadow-xs"
+                    className="group flex flex-col justify-between rounded-[2px] border border-rule bg-band/40 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal hover:bg-band"
                   >
                     <div>
-                      <div className="flex items-center gap-2 text-[11px] text-ink-soft mb-2">
-                        <Calendar className="h-3 w-3 text-signal" />
+                      <div className="flex items-center gap-2 text-[0.8125rem] text-ink-soft mb-2">
+                        <Calendar className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
                         <span>{formatDate(related.date, 'short')}</span>
                         {related.readingTime && (
                           <>
                             <span>•</span>
                             <span className="flex items-center gap-1">
-                              <Clock className="h-3 w-3" />
+                              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                               {related.readingTime}
                             </span>
                           </>
@@ -171,7 +171,7 @@ export default async function ThoughtPage({ params }: Props) {
                         {related.title}
                       </h3>
                       {related.summary && (
-                        <p className="text-xs text-ink-soft line-clamp-2 mb-3 leading-relaxed">
+                        <p className="text-[0.8125rem] text-ink-soft line-clamp-2 mb-3 leading-relaxed">
                           {related.summary}
                         </p>
                       )}
@@ -184,7 +184,7 @@ export default async function ThoughtPage({ params }: Props) {
                           return (
                             <span
                               key={tag}
-                              className={`rounded-[2px] px-2 py-0.5 text-[10px] font-sans border transition-colors ${
+                              className={`rounded-[2px] px-2 py-0.5 text-[0.8125rem] font-sans border transition-colors ${
                                 isShared
                                   ? 'bg-signal/10 text-signal border-signal/30 font-medium'
                                   : 'bg-band text-ink-soft border-rule'
@@ -212,9 +212,9 @@ export default async function ThoughtPage({ params }: Props) {
             {prevThought ? (
               <Link
                 href={`/thoughts/${prevThought.slug}`}
-                className="group flex flex-col rounded-[2px] border border-rule bg-band p-4 transition-all hover:border-signal"
+                className="group flex flex-col rounded-[2px] border border-rule bg-band p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
               >
-                <span className="text-[10px] font-sans uppercase tracking-wider text-ink-soft mb-1">
+                <span className="text-[0.8125rem] font-sans uppercase tracking-wider text-ink-soft mb-1">
                   Previous Thought
                 </span>
                 <span className="font-serif text-sm font-[560] text-ink group-hover:text-signal transition-colors line-clamp-1">
@@ -226,9 +226,9 @@ export default async function ThoughtPage({ params }: Props) {
             {nextThought ? (
               <Link
                 href={`/thoughts/${nextThought.slug}`}
-                className="group flex flex-col sm:items-end text-left sm:text-right rounded-[2px] border border-rule bg-band p-4 transition-all hover:border-signal"
+                className="group flex flex-col sm:items-end text-left sm:text-right rounded-[2px] border border-rule bg-band p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
               >
-                <span className="text-[10px] font-sans uppercase tracking-wider text-ink-soft mb-1">
+                <span className="text-[0.8125rem] font-sans uppercase tracking-wider text-ink-soft mb-1">
                   Next Thought
                 </span>
                 <span className="font-serif text-sm font-[560] text-ink group-hover:text-signal transition-colors line-clamp-1">
@@ -241,9 +241,9 @@ export default async function ThoughtPage({ params }: Props) {
           <div className="mt-8 text-center">
             <Link
               href="/thoughts"
-              className="inline-flex items-center gap-2 rounded-[2px] border border-rule bg-band px-4 py-2 text-xs font-sans font-medium text-ink hover:border-signal hover:text-signal transition-colors"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-rule bg-band px-4 py-2 text-[0.8125rem] font-sans font-medium text-ink hover:border-signal hover:text-signal transition-colors"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to all thoughts
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Back to all thoughts
             </Link>
           </div>
         </footer>

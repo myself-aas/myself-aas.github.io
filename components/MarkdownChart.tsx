@@ -38,7 +38,7 @@ interface MarkdownChartProps {
   jsonString: string;
 }
 
-const DEFAULT_COLORS = ['#10B981', '#3B82F6', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+const DEFAULT_COLORS = ['#c96442', '#9c87f5', '#b05730', '#83827d', '#3d3929', '#d97757'];
 
 function parseConfig(jsonString: string): ChartConfig | null {
   try {
@@ -58,7 +58,7 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
 
   if (!config || !config.data || config.data.length === 0) {
     return (
-      <div className="my-4 rounded-[2px] border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-400">
+      <div className="my-4 rounded-[14px] border border-red-500/30 bg-red-500/10 p-4 text-xs text-red-500">
         Unable to parse chart data configuration.
       </div>
     );
@@ -77,17 +77,17 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
         }));
 
   return (
-    <div className="my-8 rounded-[2px] border border-rule bg-band/40 p-4 sm:p-6 shadow-xs">
+    <div className="my-8 rounded-[18px] border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-7 shadow-xs">
       {(title || subtitle) && (
-        <div className="mb-4 border-b border-rule/60 pb-3">
+        <div className="mb-5 border-b border-[var(--color-border)] pb-3.5">
           {title && (
-            <h4 className="font-serif text-base font-[560] text-ink flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-signal inline-block" />
+            <h4 className="text-[17px] font-semibold text-[var(--color-foreground)] flex items-center gap-2 tracking-[-0.374px]">
+              <span className="h-2 w-2 rounded-full bg-[var(--color-brand-primary)] inline-block" />
               {title}
             </h4>
           )}
           {subtitle && (
-            <p className="mt-1 text-xs text-ink-soft leading-relaxed">{subtitle}</p>
+            <p className="mt-1 text-[13px] text-[var(--color-muted-foreground)] leading-relaxed">{subtitle}</p>
           )}
         </div>
       )}
@@ -96,19 +96,20 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
         <ResponsiveContainer width="100%" height="100%">
           {type === 'bar' ? (
             <BarChart data={data} margin={{ top: 10, right: 20, left: 0, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-rule, #334155)" opacity={0.4} />
-              <XAxis dataKey={xAxisKey} tick={{ fontSize: 11 }} stroke="currentColor" />
-              <YAxis tick={{ fontSize: 11 }} stroke="currentColor" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" opacity={0.5} />
+              <XAxis dataKey={xAxisKey} tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }} stroke="var(--color-border)" />
+              <YAxis tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }} stroke="var(--color-border)" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: 'var(--color-paper)',
-                  borderColor: 'var(--color-rule)',
-                  color: 'var(--color-ink)',
-                  borderRadius: '2px',
+                  backgroundColor: 'var(--color-card)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-foreground)',
+                  borderRadius: '12px',
                   fontSize: '12px',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                 }}
                 itemStyle={{
-                  color: 'var(--color-ink)',
+                  color: 'var(--color-foreground)',
                 }}
               />
               <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px' }} />
@@ -118,25 +119,26 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
                   dataKey={s.key}
                   name={s.name || s.key}
                   fill={s.color || DEFAULT_COLORS[idx % DEFAULT_COLORS.length]}
-                  radius={[2, 2, 0, 0]}
+                  radius={[6, 6, 0, 0]}
                 />
               ))}
             </BarChart>
           ) : type === 'area' ? (
             <AreaChart data={data} margin={{ top: 10, right: 20, left: 0, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-rule, #334155)" opacity={0.4} />
-              <XAxis dataKey={xAxisKey} tick={{ fontSize: 11 }} stroke="currentColor" />
-              <YAxis tick={{ fontSize: 11 }} stroke="currentColor" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" opacity={0.5} />
+              <XAxis dataKey={xAxisKey} tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }} stroke="var(--color-border)" />
+              <YAxis tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }} stroke="var(--color-border)" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: 'var(--color-paper)',
-                  borderColor: 'var(--color-rule)',
-                  color: 'var(--color-ink)',
-                  borderRadius: '2px',
+                  backgroundColor: 'var(--color-card)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-foreground)',
+                  borderRadius: '12px',
                   fontSize: '12px',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                 }}
                 itemStyle={{
-                  color: 'var(--color-ink)',
+                  color: 'var(--color-foreground)',
                 }}
               />
               <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px' }} />
@@ -156,14 +158,15 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
             <PieChart>
               <Tooltip
                 contentStyle={{
-                  backgroundColor: 'var(--color-paper)',
-                  borderColor: 'var(--color-rule)',
-                  color: 'var(--color-ink)',
-                  borderRadius: '2px',
+                  backgroundColor: 'var(--color-card)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-foreground)',
+                  borderRadius: '12px',
                   fontSize: '12px',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                 }}
                 itemStyle={{
-                  color: 'var(--color-ink)',
+                  color: 'var(--color-foreground)',
                 }}
               />
               <Legend wrapperStyle={{ fontSize: '11px' }} />
@@ -183,19 +186,20 @@ export default function MarkdownChart({ jsonString }: MarkdownChartProps) {
             </PieChart>
           ) : (
             <LineChart data={data} margin={{ top: 10, right: 20, left: 0, bottom: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-rule, #334155)" opacity={0.4} />
-              <XAxis dataKey={xAxisKey} tick={{ fontSize: 11 }} stroke="currentColor" />
-              <YAxis tick={{ fontSize: 11 }} stroke="currentColor" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" opacity={0.5} />
+              <XAxis dataKey={xAxisKey} tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }} stroke="var(--color-border)" />
+              <YAxis tick={{ fontSize: 11, fill: 'var(--color-muted-foreground)' }} stroke="var(--color-border)" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: 'var(--color-paper)',
-                  borderColor: 'var(--color-rule)',
-                  color: 'var(--color-ink)',
-                  borderRadius: '2px',
+                  backgroundColor: 'var(--color-card)',
+                  borderColor: 'var(--color-border)',
+                  color: 'var(--color-foreground)',
+                  borderRadius: '12px',
                   fontSize: '12px',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                 }}
                 itemStyle={{
-                  color: 'var(--color-ink)',
+                  color: 'var(--color-foreground)',
                 }}
               />
               <Legend wrapperStyle={{ paddingTop: '10px', fontSize: '11px' }} />

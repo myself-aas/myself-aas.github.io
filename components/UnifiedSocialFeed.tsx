@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Image from 'next/image';
 import { MessageSquare, Share2, Clock, ExternalLink } from 'lucide-react';
+import { Tabs } from '@base-ui/react/tabs';
 import PostText from './PostText';
 import { useRemote } from '@/lib/remote';
 import { HANDLE, loadAuthorFeed, postsWithImages, postsWithTag, type Post } from '@/lib/sources/bluesky';
@@ -44,7 +45,7 @@ export default function UnifiedSocialFeed({
     return (
       <motion.div
         key={post.cid}
-        className={`group relative bg-band border border-rule rounded-[2px] p-6 mb-4 hover:border-signal transition-all ${
+        className={`group relative bg-band border border-rule rounded-[2px] p-6 mb-4 hover:-translate-y-0.5 hover:border-signal transition-all duration-200 ${
           isMini ? 'p-5' : ''
         }`}
       >
@@ -72,14 +73,14 @@ export default function UnifiedSocialFeed({
                 <span className="font-bold text-ink truncate group-hover:text-signal transition-colors text-sm">
                   {post.author.displayName}
                 </span>
-                <span className="rounded-[2px] bg-paper px-1.5 py-0.5 text-[9px] font-sans text-ink-soft border border-rule">
+                <span className="rounded-[2px] bg-paper px-1.5 py-0.5 text-[0.8125rem] font-sans text-ink-soft border border-rule">
                   Bluesky
                 </span>
               </div>
-              <div className="text-xs text-ink-soft truncate">@{post.author.handle}</div>
+              <div className="text-[0.8125rem] text-ink-soft truncate">@{post.author.handle}</div>
             </div>
-            <div className="text-xs text-ink-soft flex items-center gap-1.5 bg-band px-2 py-1 rounded-[2px]">
-              <Clock className="w-3.5 h-3.5" />
+            <div className="text-[0.8125rem] text-ink-soft flex items-center gap-1.5 bg-band px-2 py-1 rounded-[2px]">
+              <Clock className="w-3.5 h-3.5" aria-hidden="true" />
               {date}
             </div>
           </div>
@@ -100,7 +101,7 @@ export default function UnifiedSocialFeed({
                     src={img.thumb}
                     alt={img.alt || 'Post image'}
                     fill
-                    className="object-cover group-hover:scale-102 transition-transform duration-500"
+                    className="object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     referrerPolicy="no-referrer"
                   />
                 </div>
@@ -109,16 +110,16 @@ export default function UnifiedSocialFeed({
           )}
 
           <div className="mt-5 flex items-center justify-between pt-4 border-t border-rule">
-            <div className="flex items-center gap-6 text-ink-soft text-xs">
+            <div className="flex items-center gap-6 text-ink-soft text-[0.8125rem]">
               <span className="flex items-center gap-1.5 group-hover:text-signal transition-colors">
-                <MessageSquare className="w-4 h-4" /> {post.replyCount || 0}
+                <MessageSquare className="w-4 h-4" aria-hidden="true" /> {post.replyCount || 0}
               </span>
               <span className="flex items-center gap-1.5 group-hover:text-teal transition-colors">
-                <Share2 className="w-4 h-4" /> {post.repostCount || 0}
+                <Share2 className="w-4 h-4" aria-hidden="true" /> {post.repostCount || 0}
               </span>
             </div>
-            <div className="text-xs font-bold text-signal flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0">
-              Read Thread <ExternalLink className="w-3.5 h-3.5" />
+            <div className="text-[0.8125rem] font-bold text-signal flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-all translate-x-2 group-hover:translate-x-0">
+              Read Thread <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </div>
           </div>
         </div>
@@ -128,11 +129,9 @@ export default function UnifiedSocialFeed({
 
   if (remote.status === 'pending') {
     return (
-      <div className="w-full space-y-4">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="h-36 bg-band animate-pulse rounded-[2px]" />
-        ))}
-      </div>
+      <p className="py-10 text-center text-ink-soft" role="status">
+        Loading social feed dispatches…
+      </p>
     );
   }
 
@@ -143,34 +142,36 @@ export default function UnifiedSocialFeed({
       {/* Category Filter Tabs - Only show when not in preview mode */}
       {!limit && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-4">
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'all', label: 'All Dispatches' },
-              { id: 'notes', label: 'Research Threads (#blog)' },
-              { id: 'media', label: 'Media & Field Snaps' },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setActiveCategory(cat.id as FeedCategory)}
-                className={`rounded-[2px] px-3.5 py-1.5 text-xs font-sans font-medium transition-colors border ${
-                  activeCategory === cat.id
-                    ? 'border-signal bg-signal text-paper'
-                    : 'border-rule bg-band text-ink-soft hover:border-ink hover:text-ink'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
+          <Tabs.Root
+            value={activeCategory}
+            onValueChange={(val) => {
+              if (val) setActiveCategory(val as FeedCategory);
+            }}
+          >
+            <Tabs.List className="relative flex flex-wrap gap-2">
+              {[
+                { id: 'all', label: 'All Dispatches' },
+                { id: 'notes', label: 'Research Threads (#blog)' },
+                { id: 'media', label: 'Media & Field Snaps' },
+              ].map((cat) => (
+                <Tabs.Tab
+                  key={cat.id}
+                  value={cat.id}
+                  className="rounded-[2px] px-3.5 py-1.5 text-[0.8125rem] font-sans font-medium transition-colors border border-rule bg-band text-ink-soft hover:border-ink hover:text-ink cursor-pointer data-[active]:border-signal data-[active]:bg-signal data-[active]:text-paper"
+                >
+                  {cat.label}
+                </Tabs.Tab>
+              ))}
+            </Tabs.List>
+          </Tabs.Root>
 
           <a
             href={`https://bsky.app/profile/${HANDLE}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-sans text-signal hover:underline"
+            className="inline-flex items-center gap-1 text-[0.8125rem] font-sans text-signal hover:underline"
           >
-            @{HANDLE} <ExternalLink className="h-3 w-3" />
+            @{HANDLE} <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
       )}

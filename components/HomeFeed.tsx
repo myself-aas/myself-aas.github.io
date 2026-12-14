@@ -12,6 +12,7 @@ import Contact from './Contact';
 import ProfileDetails from './ProfileDetails';
 import UnifiedSocialFeed from './UnifiedSocialFeed';
 import ThoughtsSection from './ThoughtsSection';
+import GenerativeResearchLab from './GenerativeResearchLab';
 import type { Publication } from '@/lib/sources/orcid';
 import type { Thought } from '@/lib/thoughts';
 
@@ -33,6 +34,10 @@ export default function HomeFeed({
     <div className="flex flex-col">
       <Section feed={{ title: 'About the work', id: 'about' }}>
         <About />
+      </Section>
+
+      <Section feed={{ title: 'Generative research lab', id: 'lab' }}>
+        <GenerativeResearchLab />
       </Section>
 
       <Section feed={{ title: 'Live applications', id: 'live-projects' }}>

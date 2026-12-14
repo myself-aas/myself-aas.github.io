@@ -19,7 +19,7 @@ export default function Footer() {
           <li key={policy.href}>
             <Link
               href={policy.href}
-              className="rail-link text-ink-soft transition-colors hover:text-signal text-xs"
+              className="rail-link text-ink-soft transition-colors hover:text-signal text-[0.8125rem]"
             >
               {policy.label}
             </Link>

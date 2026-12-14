@@ -6,6 +6,11 @@ import * as z from 'zod';
 import { motion } from 'motion/react';
 import { Send, CheckCircle2, FileText } from 'lucide-react';
 import { useState } from 'react';
+import { Form } from '@base-ui/react/form';
+import { Field } from '@base-ui/react/field';
+import { Input } from './ui/input';
+import { Button } from './ui/button';
+import { useToastManager } from './ui/toast';
 import { sendMessage } from '@/lib/sources/formspree';
 
 const formSchema = z.object({
@@ -19,6 +24,8 @@ type FormData = z.infer<typeof formSchema>;
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const toastManager = useToastManager();
 
   const {
     register,
@@ -31,35 +38,50 @@ export default function Contact() {
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
+    setSubmitError(null);
     try {
       await sendMessage(data);
       setIsSuccess(true);
       reset();
+      toastManager.add({
+        title: 'Message sent',
+        description: "Thank you for reaching out. I'll get back to you soon.",
+        type: 'success',
+      });
       setTimeout(() => setIsSuccess(false), 5000);
     } catch {
-      alert('There was an error sending your message. Please try again or contact me directly via email.');
+      const msg = 'Unable to send your message right now. Please try again or reach out directly via email.';
+      setSubmitError(msg);
+      toastManager.add({
+        title: 'Could not send message',
+        description: msg,
+        type: 'error',
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const content = (
-    <motion.div
-      transition={{ duration: 0.5 }}
-    >
+  return (
+    <motion.div transition={{ duration: 0.5 }}>
       <div className="rounded-[2px] border border-rule bg-band p-8">
         {isSuccess ? (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             className="flex flex-col items-center justify-center py-12 text-center"
+            role="status"
           >
-            <CheckCircle2 className="mb-4 h-16 w-16 text-teal" />
-            <h2 className="mb-2 text-2xl font-bold text-ink">Message Sent!</h2>
+            <CheckCircle2 className="mb-4 h-16 w-16 text-teal" aria-hidden="true" />
+            <h2 className="mb-2 text-2xl font-bold text-ink">Message Sent</h2>
             <p className="text-ink-soft">Thank you for reaching out. I&apos;ll get back to you soon.</p>
           </motion.div>
         ) : (
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" aria-label="Contact Ashif Ahmed Shuvo">
+          <Form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-6"
+            aria-label="Contact Ashif Ahmed Shuvo"
+          >
             <input
               type="text"
               name="_gotcha"
@@ -68,79 +90,91 @@ export default function Contact() {
               aria-hidden="true"
               className="hidden"
             />
-            <div>
-              <label htmlFor="name" className="mb-2 block text-sm font-medium text-ink">
+
+            <Field.Root name="name">
+              <Field.Label htmlFor="name" className="mb-2 block text-sm font-medium text-ink">
                 Name
-              </label>
-              <input
+              </Field.Label>
+              <Input
                 {...register('name')}
                 type="text"
                 id="name"
                 autoComplete="name"
                 enterKeyHint="next"
-                className="block w-full rounded-[2px] border border-rule bg-paper p-3 text-sm text-ink placeholder:text-ink-soft focus:border-signal focus:ring-signal"
-                placeholder="John Doe"
+                className="p-3"
+                placeholder="Dr. Rahman"
               />
-              {errors.name && <p className="mt-1 text-sm text-signal">{errors.name.message}</p>}
-            </div>
+              <Field.Error match={Boolean(errors.name)} className="mt-1 text-sm text-signal">
+                {errors.name?.message}
+              </Field.Error>
+            </Field.Root>
 
-            <div>
-              <label htmlFor="email" className="mb-2 block text-sm font-medium text-ink">
+            <Field.Root name="email">
+              <Field.Label htmlFor="email" className="mb-2 block text-sm font-medium text-ink">
                 Email
-              </label>
-              <input
+              </Field.Label>
+              <Input
                 {...register('email')}
                 type="email"
                 id="email"
                 autoComplete="email"
                 inputMode="email"
                 enterKeyHint="next"
-                className="block w-full rounded-[2px] border border-rule bg-paper p-3 text-sm text-ink placeholder:text-ink-soft focus:border-signal focus:ring-signal"
-                placeholder="john@example.com"
+                className="p-3"
+                placeholder="researcher@university.edu"
               />
-              {errors.email && <p className="mt-1 text-sm text-signal">{errors.email.message}</p>}
-            </div>
+              <Field.Error match={Boolean(errors.email)} className="mt-1 text-sm text-signal">
+                {errors.email?.message}
+              </Field.Error>
+            </Field.Root>
 
-            <div>
-              <label htmlFor="message" className="mb-2 block text-sm font-medium text-ink">
+            <Field.Root name="message">
+              <Field.Label htmlFor="message" className="mb-2 block text-sm font-medium text-ink">
                 Message
-              </label>
+              </Field.Label>
               <textarea
                 {...register('message')}
                 id="message"
                 rows={5}
                 autoComplete="off"
                 enterKeyHint="send"
-                className="block w-full rounded-[2px] border border-rule bg-paper p-3 text-sm text-ink placeholder:text-ink-soft focus:border-signal focus:ring-signal"
-                placeholder="Your message here..."
-              ></textarea>
-              {errors.message && <p className="mt-1 text-sm text-signal">{errors.message.message}</p>}
-            </div>
+                className="block w-full rounded-[2px] border border-rule bg-paper p-3 text-base sm:text-sm text-ink placeholder:text-ink-soft focus:outline-none focus:ring-2 focus:ring-signal focus:border-signal transition-colors"
+                placeholder="Write your inquiry or research note..."
+              />
+              <Field.Error match={Boolean(errors.message)} className="mt-1 text-sm text-signal">
+                {errors.message?.message}
+              </Field.Error>
+            </Field.Root>
 
-            <button
+            {submitError && (
+              <p role="status" className="rounded-[2px] border border-signal/30 bg-signal-wash px-3.5 py-2.5 text-sm text-signal">
+                {submitError}
+              </p>
+            )}
+
+            <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex w-full items-center justify-center gap-2 rounded-[2px] bg-signal px-5 py-3 text-center text-sm font-medium text-paper hover:bg-signal-deep focus:outline-none focus:ring-4 focus:ring-signal disabled:opacity-70 transition-all cursor-pointer"
+              size="lg"
+              className="w-full py-3"
             >
               {isSubmitting ? 'Sending...' : 'Send Message'}
-              {!isSubmitting && <Send className="h-4 w-4" />}
-            </button>
+              {!isSubmitting && <Send className="h-4 w-4" aria-hidden="true" />}
+            </Button>
 
             <div className="pt-4 border-t border-rule mt-4">
-              <a 
-                href="/Ashif_Ahmed_Shuvo_Resume.pdf" 
+              <a
+                href="/Ashif_Ahmed_Shuvo_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-[2px] border border-signal px-5 py-3 text-center font-sans text-[0.875rem] text-signal transition-colors hover:bg-signal hover:text-paper"
               >
-                View Full Resume <FileText className="h-4 w-4" />
+                View Full Resume <FileText className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
-          </form>
+          </Form>
         )}
       </div>
     </motion.div>
   );
-
-  return content;
 }

@@ -1,0 +1,61 @@
+{
+ "start": "2026-12-14T03:00:00.373Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 2,
+ "status": "error",
+ "history": [
+  {
+   "at": "2026-12-14T03:04:12.656Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-14T03:04:25.885Z",
+   "mode": "manual",
+   "status": "error",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "/app/applet",
+  "kind": "service",
+  "start": "2026-12-14T03:00:00.373Z",
+  "by": "start.mjs",
+  "url": "http://127.0.0.1:3000/"
+ },
+ "manual": true,
+ "roundKey": "2b232c640ad5482d:e3704cb8",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "2b232c640ad5482d",
+ "page": "http://127.0.0.1:3000/",
+ "found": {
+  "fails": [],
+  "warns": [],
+  "crashed": [
+   "the copy (the page showed no <main>, <section> or <h1> to lint)",
+   "consistency.mjs gave no report (exit 1: Error: No Chrome, Edge or Chromium found; set CHROME_PATH.)",
+   "check.mjs could not run (exit 2: no Chrome found (set CHROME_PATH))"
+  ],
+  "seconds": {
+   "consistency": 0,
+   "layout": 0
+  }
+ },
+ "open": [],
+ "waived": [],
+ "warnCount": 0,
+ "at": "2026-12-14T03:04:25.886Z",
+ "note": "the copy (the page showed no <main>, <section> or <h1> to lint); consistency.mjs gave no report (exit 1: Error: No Chrome, Edge or Chromium found; set CHROME_PATH.); check.mjs could not run (exit 2: no Chrome found (set CHROME_PATH))"
+}

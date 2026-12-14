@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import Link from 'next/link';
-import { Code2, Cpu, Database, Cloud, Palette, Microscope, Globe, Wrench, Leaf, X } from 'lucide-react';
+import { Dialog } from '@base-ui/react/dialog';
+import { Code2, Cpu, Database, Cloud, Microscope, Globe, Wrench, Leaf, X } from 'lucide-react';
 
 const skillCategories = [
   {
@@ -68,16 +67,14 @@ export default function Skills({ limit }: { limit?: number }) {
   const displayedCategories = limit ? skillCategories.slice(0, limit) : skillCategories;
 
   const content = (
-    <motion.div
-      transition={{ duration: 0.5 }}
-    >
+    <div>
       <div className="grid grid-cols-1 gap-4">
-        {displayedCategories.map((category, index) => (
-          <motion.div
+        {displayedCategories.map((category) => (
+          <button
             key={category.title}
-            transition={{ duration: 0.3, delay: index * 0.1 }}
+            type="button"
             onClick={() => setSelectedCategory(category)}
-            className="flex cursor-pointer flex-col rounded-[2px] border border-rule bg-band p-5 transition-all dark:border-rule"
+            className="flex w-full text-left cursor-pointer flex-col rounded-[2px] border border-rule bg-band p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal dark:border-rule"
           >
             <div className="mb-4 flex items-center gap-3 text-base font-semibold text-ink">
               <div className="shrink-0 rounded-[2px] bg-signal-wash p-2 text-signal">
@@ -89,79 +86,74 @@ export default function Skills({ limit }: { limit?: number }) {
               {category.skills.slice(0, 6).map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-[2px] bg-band px-2.5 py-0.5 text-xs font-medium text-ink bg-band/50 break-words border border-rule"
+                  className="rounded-[2px] bg-band/50 px-2.5 py-0.5 text-[0.8125rem] font-medium text-ink break-words border border-rule"
                 >
                   {skill}
                 </span>
               ))}
               {category.skills.length > 6 && (
-                <span className="rounded-[2px] bg-band px-2.5 py-0.5 text-xs font-medium text-ink-soft bg-band/30 dark:text-ink-soft">
+                <span className="rounded-[2px] bg-band/30 px-2.5 py-0.5 text-[0.8125rem] font-medium text-ink-soft dark:text-ink-soft">
                   +{category.skills.length - 6} more
                 </span>
               )}
             </div>
-          </motion.div>
+          </button>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 
   return (
     <>
       {content}
 
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedCategory && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedCategory(null)}
-              className="absolute inset-0 bg-band"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-2xl overflow-hidden rounded-[2px] border border-rule bg-paper dark:border-rule"
-            >
-              <div className="flex items-center justify-between border-b border-rule px-6 py-4 dark:border-rule">
-                <h2 className="text-xl font-bold text-ink flex items-center gap-3">
-                  <div className="rounded-[2px] bg-signal-wash p-2 text-signal">
-                    {selectedCategory.icon}
-                  </div>
-                  {selectedCategory.title}
-                </h2>
-                <button
-                  onClick={() => setSelectedCategory(null)}
-                  className="rounded-[2px] p-2 text-ink-soft hover:bg-band hover:text-ink dark:text-ink-soft transition-colors"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              
-              <div className="p-6">
-                <p className="text-base text-ink mb-6 font-medium">
-                  {selectedCategory.description}
-                </p>
+      <Dialog.Root
+        open={Boolean(selectedCategory)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedCategory(null);
+        }}
+      >
+        <Dialog.Portal>
+          <Dialog.Backdrop className="fixed inset-0 z-50 bg-ink/40 transition-opacity duration-150 data-[starting-style]:opacity-0 data-[ending-style]:opacity-0" />
+          <Dialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+            {selectedCategory && (
+              <Dialog.Popup className="relative w-full max-w-2xl overflow-hidden rounded-[2px] border border-rule bg-paper dark:border-rule transition-all duration-150 data-[starting-style]:opacity-0 data-[starting-style]:scale-95 data-[ending-style]:opacity-0 data-[ending-style]:scale-95">
+                <div className="flex items-center justify-between border-b border-rule px-6 py-4 dark:border-rule">
+                  <Dialog.Title className="text-xl font-bold text-ink flex items-center gap-3">
+                    <span className="rounded-[2px] bg-signal-wash p-2 text-signal">
+                      {selectedCategory.icon}
+                    </span>
+                    {selectedCategory.title}
+                  </Dialog.Title>
+                  <Dialog.Close
+                    aria-label="Close skill details"
+                    className="rounded-[2px] p-2 text-ink-soft hover:bg-band hover:text-ink dark:text-ink-soft transition-colors"
+                  >
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  </Dialog.Close>
+                </div>
 
-                <div>
-                  <h4 className="mb-4 font-sans text-[0.8125rem] text-ink-soft">Skills & Technologies</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedCategory.skills.map(skill => (
-                      <span key={skill} className="rounded-[2px] bg-signal-wash/50 px-4 py-1.5 text-sm font-semibold text-signal-deep bg-signal-wash text-signal border border-rule">
-                        {skill}
-                      </span>
-                    ))}
+                <div className="p-6">
+                  <Dialog.Description className="text-base text-ink mb-6 font-medium">
+                    {selectedCategory.description}
+                  </Dialog.Description>
+
+                  <div>
+                    <h4 className="mb-4 font-sans text-[0.8125rem] text-ink-soft">Skills & Technologies</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedCategory.skills.map(skill => (
+                        <span key={skill} className="rounded-[2px] bg-signal-wash px-4 py-1.5 text-sm font-semibold text-signal border border-rule">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+              </Dialog.Popup>
+            )}
+          </Dialog.Viewport>
+        </Dialog.Portal>
+      </Dialog.Root>
     </>
   );
 }

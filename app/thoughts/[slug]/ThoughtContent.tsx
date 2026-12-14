@@ -32,23 +32,28 @@ function getNodeText(node: React.ReactNode): string {
 export default function ThoughtContent({ content }: ThoughtContentProps) {
   const headings = useMemo(() => extractHeadings(content), [content]);
 
-  // Local map for assigning matching unique IDs on duplicate headings during render
-  const idCounts = new Map<string, number>();
+  const idByLine = useMemo(() => {
+    const map = new Map<number, string>();
+    for (const h of headings) {
+      if (typeof h.line === 'number') {
+        map.set(h.line, h.id);
+      }
+    }
+    return map;
+  }, [headings]);
 
-  const getHeadingId = (children: React.ReactNode) => {
+  const getHeadingId = (children: React.ReactNode, line?: number) => {
+    if (typeof line === 'number') {
+      const matched = idByLine.get(line);
+      if (matched) return matched;
+    }
+
     const text = getNodeText(children)
       .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
       .replace(/[*_`~]/g, '')
       .trim();
 
-    let baseId = slugify(text);
-    if (!baseId) {
-      baseId = 'heading';
-    }
-
-    const count = idCounts.get(baseId) || 0;
-    idCounts.set(baseId, count + 1);
-    return count > 0 ? `${baseId}-${count}` : baseId;
+    return slugify(text) || 'heading';
   };
 
   return (
@@ -60,32 +65,32 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
-            h1({ children, ...props }) {
-              const id = getHeadingId(children);
+            h1({ node, children, ...props }) {
+              const id = getHeadingId(children, node?.position?.start?.line);
               return (
                 <h1 id={id} className="scroll-mt-24 font-serif text-3xl font-[560] mt-12 mb-5 text-ink border-b border-rule/50 pb-3" {...props}>
                   {children}
                 </h1>
               );
             },
-            h2({ children, ...props }) {
-              const id = getHeadingId(children);
+            h2({ node, children, ...props }) {
+              const id = getHeadingId(children, node?.position?.start?.line);
               return (
                 <h2 id={id} className="scroll-mt-24 font-serif text-2xl font-[560] mt-10 mb-4 text-ink border-b border-rule/40 pb-2" {...props}>
                   {children}
                 </h2>
               );
             },
-            h3({ children, ...props }) {
-              const id = getHeadingId(children);
+            h3({ node, children, ...props }) {
+              const id = getHeadingId(children, node?.position?.start?.line);
               return (
                 <h3 id={id} className="scroll-mt-24 font-serif text-xl font-[560] mt-8 mb-3 text-ink" {...props}>
                   {children}
                 </h3>
               );
             },
-            h4({ children, ...props }) {
-              const id = getHeadingId(children);
+            h4({ node, children, ...props }) {
+              const id = getHeadingId(children, node?.position?.start?.line);
               return (
                 <h4 id={id} className="scroll-mt-24 font-serif text-lg font-[560] mt-6 mb-2 text-ink" {...props}>
                   {children}
@@ -95,7 +100,8 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             pre({ children }) {
               return <>{children}</>;
             },
-            code({ className, children, ...props }) {
+            code({ node: _node, className, children, ...props }) {
+              void _node;
               const match = /language-(\S+)/.exec(className || '');
               const language = match ? match[1] : '';
               const codeString = String(children).replace(/\n$/, '');
@@ -117,7 +123,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
               if (!className) {
                 return (
                   <code
-                    className="bg-band px-1.5 py-0.5 rounded-[2px] text-xs font-mono text-signal border border-rule/60"
+                    className="bg-band px-1.5 py-0.5 rounded-[2px] text-[0.8125rem] font-mono text-signal border border-rule/60"
                     {...props}
                   >
                     {children}
@@ -128,10 +134,10 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
               // Block code container
               return (
                 <div className="my-6 rounded-[2px] border border-rule bg-band/80 overflow-hidden shadow-xs">
-                  <div className="flex items-center justify-between border-b border-rule bg-band px-3 py-1.5 text-[11px] font-mono text-ink-soft">
+                  <div className="flex items-center justify-between border-b border-rule bg-band px-3 py-1.5 text-[0.8125rem] font-mono text-ink-soft">
                     <span className="uppercase">{language || 'code'}</span>
                   </div>
-                  <pre className="p-4 overflow-x-auto text-xs font-mono text-ink leading-relaxed">
+                  <pre className="p-4 overflow-x-auto text-[0.8125rem] font-mono text-ink leading-relaxed">
                     <code>{codeString}</code>
                   </pre>
                 </div>
@@ -140,7 +146,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             table({ children }) {
               return (
                 <div className="my-6 overflow-x-auto rounded-[2px] border border-rule bg-band/40 shadow-xs">
-                  <table className="w-full text-left border-collapse text-xs font-sans text-ink">
+                  <table className="w-full text-left border-collapse text-[0.8125rem] font-sans text-ink">
                     {children}
                   </table>
                 </div>
@@ -148,7 +154,7 @@ export default function ThoughtContent({ content }: ThoughtContentProps) {
             },
             thead({ children }) {
               return (
-                <thead className="bg-band border-b border-rule text-ink font-semibold uppercase tracking-wider text-[11px]">
+                <thead className="bg-band border-b border-rule text-ink font-semibold uppercase tracking-wider text-[0.8125rem]">
                   {children}
                 </thead>
               );

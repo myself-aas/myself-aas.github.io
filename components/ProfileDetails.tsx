@@ -47,8 +47,8 @@ export default function ProfileDetails() {
                   }}
                 />
               </span>
-              <span className="w-8 shrink-0 text-right text-xs tabular-nums text-ink-soft dark:text-ink-soft">
-                {entry.value}
+              <span className="w-12 shrink-0 text-right text-[0.8125rem] tabular-nums text-ink-soft dark:text-ink-soft">
+                {entry.value}/40
               </span>
             </li>
           ))}

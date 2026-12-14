@@ -3,6 +3,10 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Calendar, Clock, ArrowRight, Search, X, Sparkles, Filter } from 'lucide-react';
+import { ToggleGroup } from '@base-ui/react/toggle-group';
+import { Toggle } from '@base-ui/react/toggle';
+import { Input } from './ui/input';
+import { Button } from './ui/button';
 import type { Thought } from '@/lib/thoughts';
 import { formatDate } from '@/lib/utils';
 import NewsletterSubscription from './NewsletterSubscription';
@@ -67,55 +71,59 @@ export default function ThoughtsSection({
       {!limit && (
         <div className="mb-8 space-y-4">
           <div className="relative">
+            <label htmlFor="thoughts-search-input" className="sr-only">
+              Filter research articles by title, summary, or tags
+            </label>
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-soft">
-              <Search className="h-4 w-4" />
+              <Search className="h-4 w-4" aria-hidden="true" />
             </div>
-            <input
+            <Input
+              id="thoughts-search-input"
               type="search"
-              aria-label="Filter research articles by title, summary, or tags"
-              className="block w-full pl-10 pr-10 py-3 border border-rule rounded-[2px] leading-5 bg-band placeholder:text-ink-soft/70 focus:outline-none focus:ring-2 focus:ring-signal focus:border-signal text-sm text-ink transition-all shadow-xs"
+              className="pl-10 pr-10 py-3 bg-band"
               placeholder="Filter research articles by title, summary, or tags..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             {searchQuery && (
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="icon"
                 onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-ink-soft hover:text-signal transition-colors"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center hover:bg-transparent hover:text-signal"
                 aria-label="Clear search input"
               >
-                <X className="h-4 w-4" />
-              </button>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </Button>
             )}
           </div>
 
-          {/* Tag Pills & Results Counter */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-rule/40 text-xs">
+          {/* Tag Filters & Results Counter */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-rule/40 text-[0.8125rem]">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-ink-soft font-sans flex items-center gap-1 mr-1">
-                <Filter className="h-3 w-3 text-signal" /> Tags:
+                <Filter className="h-3.5 w-3.5 text-signal" aria-hidden="true" /> Tags:
               </span>
-              {allTags.map((tag) => {
-                const isSelected = selectedTag === tag;
-                return (
-                  <button
+              <ToggleGroup
+                value={[selectedTag]}
+                onValueChange={(vals) => {
+                  setSelectedTag(vals[0] || 'All');
+                }}
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {allTags.map((tag) => (
+                  <Toggle
                     key={tag}
-                    type="button"
-                    onClick={() => setSelectedTag(tag)}
-                    className={`rounded-[2px] border px-2.5 py-1 text-xs font-sans transition-all cursor-pointer ${
-                      isSelected
-                        ? 'border-signal bg-signal text-paper font-semibold shadow-xs'
-                        : 'border-rule/70 bg-band text-ink-soft hover:border-signal hover:text-ink'
-                    }`}
+                    value={tag}
+                    className="rounded-[2px] border border-rule/70 bg-band px-2.5 py-1 text-[0.8125rem] font-sans text-ink-soft transition-colors cursor-pointer hover:border-signal hover:text-ink data-[pressed]:border-signal data-[pressed]:bg-signal data-[pressed]:text-paper data-[pressed]:font-semibold"
                   >
                     {tag === 'All' ? 'All' : `#${tag}`}
-                  </button>
-                );
-              })}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
             </div>
 
-            <div className="text-[11px] font-mono text-ink-soft">
+            <div className="text-[0.8125rem] font-mono text-ink-soft">
               Showing {filteredThoughts.length} of {thoughts.length} articles
             </div>
           </div>
@@ -125,9 +133,9 @@ export default function ThoughtsSection({
       {/* Results List or Empty State */}
       {displayedThoughts.length === 0 ? (
         <div className="rounded-[2px] border border-rule bg-band p-8 text-center text-ink-soft space-y-3 my-6">
-          <Sparkles className="h-8 w-8 text-signal/60 mx-auto" />
+          <Sparkles className="h-8 w-8 text-signal/60 mx-auto" aria-hidden="true" />
           <p className="text-base text-ink font-serif font-medium">No research articles match your query</p>
-          <p className="text-xs text-ink-soft max-w-md mx-auto leading-relaxed">
+          <p className="text-[0.8125rem] text-ink-soft max-w-md mx-auto leading-relaxed">
             {searchQuery
               ? `No results found for "${searchQuery}"${
                   selectedTag !== 'All' ? ` under tag "#${selectedTag}"` : ''
@@ -136,16 +144,16 @@ export default function ThoughtsSection({
           </p>
           {(searchQuery || selectedTag !== 'All') && (
             <div className="pt-2">
-              <button
-                type="button"
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedTag('All');
                 }}
-                className="inline-flex items-center gap-1.5 rounded-[2px] border border-signal px-3 py-1.5 text-xs font-sans font-medium text-signal hover:bg-signal hover:text-paper transition-all"
               >
                 Clear all filters
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -154,7 +162,7 @@ export default function ThoughtsSection({
           {displayedThoughts.map((thought) => (
             <article
               key={thought.slug}
-              className="group relative rounded-[2px] border border-rule bg-band p-6 transition-all hover:border-signal hover:shadow-xs"
+              className="group relative rounded-[2px] border border-rule bg-band p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal"
             >
               <Link
                 href={`/thoughts/${thought.slug}`}
@@ -163,17 +171,17 @@ export default function ThoughtsSection({
               />
 
               <div className="relative z-10 pointer-events-none">
-                <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-soft mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 text-[0.8125rem] text-ink-soft mb-3">
                   <div className="flex items-center gap-3">
                     <span className="flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-signal" />
+                      <Calendar className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
                       {formatDate(thought.date, 'short')}
                     </span>
                     {thought.readingTime && (
                       <>
                         <span>•</span>
                         <span className="flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5" />
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                           {thought.readingTime}
                         </span>
                       </>
@@ -192,7 +200,7 @@ export default function ThoughtsSection({
                               e.stopPropagation();
                               setSelectedTag(tag);
                             }}
-                            className={`rounded-[2px] px-2 py-0.5 text-[10px] font-sans border transition-all ${
+                            className={`rounded-[2px] px-2 py-0.5 text-[0.8125rem] font-sans border transition-all ${
                               isCurrentFilter
                                 ? 'bg-signal text-paper border-signal font-semibold'
                                 : 'bg-paper text-ink-soft border-rule hover:border-signal hover:text-signal'
@@ -216,8 +224,8 @@ export default function ThoughtsSection({
                   </p>
                 )}
 
-                <div className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-signal group-hover:underline">
-                  Read article <ArrowRight className="h-3.5 w-3.5" />
+                <div className="inline-flex items-center gap-1.5 text-[0.8125rem] font-sans font-medium text-signal group-hover:underline">
+                  Read article <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </div>
               </div>
             </article>

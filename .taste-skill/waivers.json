@@ -1,0 +1,7 @@
+[
+  {
+    "check": "copy-slop-word",
+    "target": "EinsteinNet and State-of-the-Art ML Models",
+    "reason": "Exact verbatim peer-reviewed Elsevier journal paper title (Smart Agricultural Technology, DOI: 10.1016/j.atech.2025.101072)."
+  }
+]

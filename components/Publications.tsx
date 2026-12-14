@@ -2,10 +2,17 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import Link from 'next/link';
+import { Menu } from '@base-ui/react/menu';
+import { Select } from '@base-ui/react/select';
 import { ORCID_ID, ORCID_PROFILE, type Publication } from '@/lib/sources/orcid';
-import { BookOpen, ExternalLink, FileText, Share2, Linkedin, Link as LinkIcon, Filter, ArrowUpDown, Quote, Copy, Check } from 'lucide-react';
+import { BookOpen, ExternalLink, FileText, Share2, Linkedin, Link as LinkIcon, Filter, ArrowUpDown, Quote, Copy, Check, ChevronDown } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
+import { useToastManager } from './ui/toast';
+
+const SORT_LABELS: Record<'year' | 'impactFactor', string> = {
+  impactFactor: 'Sort by Impact Factor',
+  year: 'Sort by Year (Newest)',
+};
 
 const manualPublications: Publication[] = [
   {
@@ -115,9 +122,9 @@ export default function Publications({
   const [sortBy, setSortBy] = useState<'year' | 'impactFactor'>('impactFactor');
   const [filterType, setFilterType] = useState<string>('All');
   const [filterYear, setFilterYear] = useState<string>('All');
-  const [activeShare, setActiveShare] = useState<number | null>(null);
-  const [activeCite, setActiveCite] = useState<number | null>(null);
   const [copiedCitation, setCopiedCitation] = useState<string | null>(null);
+  const [copiedShareIndex, setCopiedShareIndex] = useState<number | null>(null);
+  const toastManager = useToastManager();
 
   // Helper to normalize title for fuzzy matching between ORCID and manual record
   const normalizeTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -191,24 +198,43 @@ export default function Publications({
     }
   };
 
-  const copyCitation = (pub: Publication, format: 'APA' | 'MLA' | 'BibTeX') => {
+  const copyCitation = async (pub: Publication, format: 'APA' | 'MLA' | 'BibTeX') => {
     const citation = generateCitation(pub, format);
-    navigator.clipboard.writeText(citation);
-    setCopiedCitation(format);
-    setTimeout(() => setCopiedCitation(null), 2000);
+    try {
+      await navigator.clipboard.writeText(citation);
+      setCopiedCitation(format);
+      toastManager.add({
+        title: `${format} citation copied`,
+        type: 'success',
+        timeout: 2500,
+      });
+      setTimeout(() => setCopiedCitation(null), 2000);
+    } catch {
+      toastManager.add({
+        title: 'Unable to copy citation',
+        type: 'error',
+      });
+    }
   };
 
-  const handleShare = (platform: string, pub: Publication) => {
-    const text = `Check out this publication: ${pub.title}`;
+  const handleCopyLink = async (index: number, pub: Publication) => {
     const url = pub.url !== '#' ? pub.url : window.location.href;
-
-    if (platform === 'linkedin') {
-      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
-    } else if (platform === 'copy') {
-      navigator.clipboard.writeText(url);
-      alert('Link copied to clipboard!');
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedShareIndex(index);
+      toastManager.add({
+        title: 'Publication link copied',
+        type: 'success',
+        timeout: 2500,
+      });
+      setTimeout(() => setCopiedShareIndex(null), 2000);
+    } catch {
+      setCopiedShareIndex(null);
+      toastManager.add({
+        title: 'Unable to copy link',
+        type: 'error',
+      });
     }
-    setActiveShare(null);
   };
 
   const content = (
@@ -254,55 +280,134 @@ export default function Publications({
 
       {/* Controls: Filter & Sort - Hide if limited */}
       {!limit && (
-        <div className={`mb-8 flex flex-col items-center justify-between gap-4 sm:flex-row sheet-panel p-4 rounded-[2px] border border-rule flex-wrap `}>
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:flex-row sheet-panel p-4 rounded-[2px] border border-rule flex-wrap">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
               <Filter className="h-4 w-4 text-ink-soft" aria-hidden="true" />
-              <label htmlFor="publication-type-filter" className="sr-only">
-                Filter publications by type
-              </label>
-              <select
-                id="publication-type-filter"
+              <Select.Root
                 value={filterType}
-                onChange={(e) => setFilterType(e.target.value)}
-                className="bg-transparent text-sm font-medium text-ink focus:outline-none cursor-pointer"
+                onValueChange={(val) => {
+                  if (val) setFilterType(val);
+                }}
               >
-                {uniqueTypes.map(type => (
-                  <option key={type} value={type} className="bg-paper text-ink">{type}</option>
-                ))}
-              </select>
+                <Select.Trigger
+                  aria-label="Filter publications by type"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-rule bg-paper px-3 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-signal focus:outline-none"
+                >
+                  <Select.Value />
+                  <Select.Icon className="text-ink-soft">
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Select.Icon>
+                </Select.Trigger>
+                <Select.Portal>
+                  <Select.Positioner sideOffset={6} align="start" className="z-30">
+                    <Select.Popup className="min-w-44 rounded-[2px] border border-rule bg-paper p-1 text-ink outline-none">
+                      <Select.List>
+                        {uniqueTypes.map((type) => (
+                          <Select.Item
+                            key={type}
+                            value={type}
+                            className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                          >
+                            <Select.ItemText>{type}</Select.ItemText>
+                            <Select.ItemIndicator>
+                              <Check className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                            </Select.ItemIndicator>
+                          </Select.Item>
+                        ))}
+                      </Select.List>
+                    </Select.Popup>
+                  </Select.Positioner>
+                </Select.Portal>
+              </Select.Root>
             </div>
+
             <div className="flex items-center gap-2 border-l border-rule pl-4">
-              <label htmlFor="publication-year-filter" className="text-sm text-ink-soft">
-                Year:
-              </label>
-              <select
-                id="publication-year-filter"
+              <span className="text-[0.8125rem] text-ink-soft">Year:</span>
+              <Select.Root
                 value={filterYear}
-                onChange={(e) => setFilterYear(e.target.value)}
-                className="bg-transparent text-sm font-medium text-ink focus:outline-none cursor-pointer"
+                onValueChange={(val) => {
+                  if (val) setFilterYear(val);
+                }}
               >
-                {uniqueYears.map(year => (
-                  <option key={year} value={year} className="bg-paper text-ink">{year}</option>
-                ))}
-              </select>
+                <Select.Trigger
+                  aria-label="Filter publications by year"
+                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-rule bg-paper px-3 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-signal focus:outline-none"
+                >
+                  <Select.Value />
+                  <Select.Icon className="text-ink-soft">
+                    <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Select.Icon>
+                </Select.Trigger>
+                <Select.Portal>
+                  <Select.Positioner sideOffset={6} align="start" className="z-30">
+                    <Select.Popup className="min-w-28 rounded-[2px] border border-rule bg-paper p-1 text-ink outline-none">
+                      <Select.List>
+                        {uniqueYears.map((year) => (
+                          <Select.Item
+                            key={year}
+                            value={year}
+                            className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                          >
+                            <Select.ItemText>{year}</Select.ItemText>
+                            <Select.ItemIndicator>
+                              <Check className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                            </Select.ItemIndicator>
+                          </Select.Item>
+                        ))}
+                      </Select.List>
+                    </Select.Popup>
+                  </Select.Positioner>
+                </Select.Portal>
+              </Select.Root>
             </div>
           </div>
-          
+
           <div className="flex items-center gap-2">
             <ArrowUpDown className="h-4 w-4 text-ink-soft" aria-hidden="true" />
-            <label htmlFor="publication-sort" className="sr-only">
-              Sort publications
-            </label>
-            <select
-              id="publication-sort"
+            <Select.Root
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'year' | 'impactFactor')}
-              className="bg-transparent text-sm font-medium text-ink focus:outline-none cursor-pointer"
+              items={SORT_LABELS}
+              onValueChange={(val) => {
+                if (val === 'year' || val === 'impactFactor') setSortBy(val);
+              }}
             >
-              <option value="impactFactor" className="bg-paper text-ink">Sort by Impact Factor</option>
-              <option value="year" className="bg-paper text-ink">Sort by Year (Newest)</option>
-            </select>
+              <Select.Trigger
+                aria-label="Sort publications"
+                className="inline-flex items-center gap-1.5 rounded-[2px] border border-rule bg-paper px-3 py-1.5 text-[0.8125rem] font-medium text-ink transition-colors hover:border-signal focus:outline-none"
+              >
+                <Select.Value />
+                <Select.Icon className="text-ink-soft">
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                </Select.Icon>
+              </Select.Trigger>
+              <Select.Portal>
+                <Select.Positioner sideOffset={6} align="end" className="z-30">
+                  <Select.Popup className="min-w-48 rounded-[2px] border border-rule bg-paper p-1 text-ink outline-none">
+                    <Select.List>
+                      <Select.Item
+                        value="impactFactor"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                      >
+                        <Select.ItemText>Sort by Impact Factor</Select.ItemText>
+                        <Select.ItemIndicator>
+                          <Check className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                        </Select.ItemIndicator>
+                      </Select.Item>
+                      <Select.Item
+                        value="year"
+                        className="flex cursor-pointer items-center justify-between gap-2 rounded-[2px] px-2.5 py-1.5 text-[0.8125rem] text-ink outline-none data-[highlighted]:bg-band data-[selected]:font-semibold data-[selected]:text-signal"
+                      >
+                        <Select.ItemText>Sort by Year (Newest)</Select.ItemText>
+                        <Select.ItemIndicator>
+                          <Check className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+                        </Select.ItemIndicator>
+                      </Select.Item>
+                    </Select.List>
+                  </Select.Popup>
+                </Select.Positioner>
+              </Select.Portal>
+            </Select.Root>
           </div>
         </div>
       )}
@@ -316,26 +421,26 @@ export default function Publications({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="group relative flex flex-col rounded-[2px] border border-rule bg-band p-6 transition dark:border-rule"
+                className="group relative flex flex-col rounded-[2px] border border-rule bg-band p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-signal dark:border-rule"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex-1">
-                    <div className="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium">
+                    <div className="mb-3 flex flex-wrap items-center gap-2 text-[0.8125rem] font-medium">
                       <span className="inline-flex items-center gap-1 rounded-[2px] bg-signal-wash px-2.5 py-1 text-signal">
-                        <BookOpen className="h-3 w-3" />
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                         {pub.type || 'Publication'}
                       </span>
                       <span className="text-ink-soft dark:text-ink-soft">• {pub.year}</span>
                       {pub.impactFactor && pub.impactFactor > 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-[2px] bg-band px-2.5 py-1 text-teal">
+                        <span className="inline-flex items-center gap-1 rounded-[2px] border border-rule bg-paper px-2.5 py-1 text-teal">
                           IF: {pub.impactFactor}
                         </span>
                       ) : null}
                     </div>
                     
-                    <h2 className="text-lg font-semibold text-ink leading-tight mb-2">
+                    <h3 className="text-lg font-semibold text-ink leading-tight mb-2">
                       {pub.title}
-                    </h2>
+                    </h3>
                     
                     {pub.authors && (
                       <p className="text-sm text-ink-soft mb-3">
@@ -347,88 +452,90 @@ export default function Publications({
                       {pub.source}
                     </div>
                     {pub.doi && (
-                      <div className="text-xs text-ink-soft dark:text-ink-soft mt-1">
+                      <div className="text-[0.8125rem] text-ink-soft dark:text-ink-soft mt-1">
                         DOI: {pub.doi}
                       </div>
                     )}
                   </div>
 
                   <div className="flex items-center gap-2 mt-4 sm:mt-0">
-                    {/* Cite Dropdown */}
-                    <div className="relative">
-                      <button
-                        onClick={() => {
-                          setActiveCite(activeCite === index ? null : index);
-                          setActiveShare(null);
-                        }}
-                        className="p-2 text-ink-soft hover:text-teal hover:bg-band rounded-[2px] transition-colors"
-                        aria-label="Cite"
+                    {/* Cite Menu */}
+                    <Menu.Root>
+                      <Menu.Trigger
+                        type="button"
+                        className="p-2 text-ink-soft hover:text-teal hover:bg-paper rounded-[2px] transition-colors"
+                        aria-label={`Cite ${pub.title}`}
                         title="Cite this publication"
                       >
-                        <Quote className="h-5 w-5" />
-                      </button>
-                      
-                      <AnimatePresence>
-                        {activeCite === index && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                            className="absolute right-0 mt-2 w-56 rounded-[2px] border border-rule bg-paper p-2 bg-band z-20"
-                          >
-                            <div className="datum mb-1 border-b border-rule px-3 py-2">
-                              Copy Citation
-                            </div>
-                            {(['APA', 'MLA', 'BibTeX'] as const).map((format) => (
-                              <button 
-                                key={format}
-                                onClick={() => copyCitation(pub, format)} 
-                                className="flex w-full items-center justify-between rounded-[2px] px-3 py-2 text-sm text-ink hover:bg-band"
-                              >
-                                <span>{format}</span>
-                                {copiedCitation === format ? (
-                                  <Check className="h-4 w-4 text-teal" />
-                                ) : (
-                                  <Copy className="h-4 w-4 text-ink-soft" />
-                                )}
-                              </button>
-                            ))}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
+                        <Quote className="h-5 w-5" aria-hidden="true" />
+                      </Menu.Trigger>
+                      <Menu.Portal>
+                        <Menu.Positioner sideOffset={8} align="end" className="z-30">
+                          <Menu.Popup className="w-56 rounded-[2px] border border-rule bg-paper p-2 text-ink outline-none">
+                            <Menu.Group>
+                              <Menu.GroupLabel className="datum mb-1 border-b border-rule px-3 py-2">
+                                Copy Citation
+                              </Menu.GroupLabel>
+                              {(['APA', 'MLA', 'BibTeX'] as const).map((format) => (
+                                <Menu.Item
+                                  key={format}
+                                  closeOnClick={false}
+                                  onClick={() => copyCitation(pub, format)}
+                                  className="flex w-full cursor-pointer items-center justify-between rounded-[2px] px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
+                                >
+                                  <span>{format}</span>
+                                  {copiedCitation === format ? (
+                                    <Check className="h-4 w-4 text-teal" aria-hidden="true" />
+                                  ) : (
+                                    <Copy className="h-4 w-4 text-ink-soft" aria-hidden="true" />
+                                  )}
+                                </Menu.Item>
+                              ))}
+                            </Menu.Group>
+                          </Menu.Popup>
+                        </Menu.Positioner>
+                      </Menu.Portal>
+                    </Menu.Root>
 
-                    {/* Share Dropdown */}
-                    <div className="relative">
-                      <button
-                        onClick={() => {
-                          setActiveShare(activeShare === index ? null : index);
-                          setActiveCite(null);
-                        }}
+                    {/* Share Menu */}
+                    <Menu.Root>
+                      <Menu.Trigger
+                        type="button"
                         className="p-2 text-ink-soft hover:text-signal hover:bg-signal-wash rounded-[2px] transition-colors"
-                        aria-label="Share"
+                        aria-label={copiedShareIndex === index ? 'Link Copied' : `Share ${pub.title}`}
                       >
-                        <Share2 className="h-5 w-5" />
-                      </button>
-                      
-                      <AnimatePresence>
-                        {activeShare === index && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                            className="absolute right-0 mt-2 w-48 rounded-[2px] border border-rule bg-paper p-2 bg-band z-10"
-                          >
-                            <button onClick={() => handleShare('linkedin', pub)} className="flex w-full items-center gap-2 rounded-[2px] px-3 py-2 text-sm text-ink hover:bg-band">
-                              <Linkedin className="h-4 w-4 text-signal-deep" /> LinkedIn
-                            </button>
-                            <button onClick={() => handleShare('copy', pub)} className="flex w-full items-center gap-2 rounded-[2px] px-3 py-2 text-sm text-ink hover:bg-band">
-                              <LinkIcon className="h-4 w-4 text-ink-soft" /> Copy Link
-                            </button>
-                          </motion.div>
+                        {copiedShareIndex === index ? (
+                          <Check className="h-5 w-5 text-teal" aria-hidden="true" />
+                        ) : (
+                          <Share2 className="h-5 w-5" aria-hidden="true" />
                         )}
-                      </AnimatePresence>
-                    </div>
+                      </Menu.Trigger>
+                      <Menu.Portal>
+                        <Menu.Positioner sideOffset={8} align="end" className="z-30">
+                          <Menu.Popup className="w-48 rounded-[2px] border border-rule bg-paper p-2 text-ink outline-none">
+                            <Menu.LinkItem
+                              href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+                                pub.url !== '#' ? pub.url : 'https://myself-aas.vercel.app/publications'
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              closeOnClick
+                              className="flex w-full items-center gap-2 rounded-[2px] px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
+                            >
+                              <Linkedin className="h-4 w-4 text-signal-deep" aria-hidden="true" /> LinkedIn
+                            </Menu.LinkItem>
+                            <Menu.Item
+                              closeOnClick
+                              onClick={() => handleCopyLink(index, pub)}
+                              className="flex w-full cursor-pointer items-center gap-2 rounded-[2px] px-3 py-2 text-sm text-ink outline-none data-[highlighted]:bg-band"
+                            >
+                              <LinkIcon className="h-4 w-4 text-ink-soft" aria-hidden="true" />{' '}
+                              {copiedShareIndex === index ? 'Link Copied' : 'Copy Link'}
+                            </Menu.Item>
+                          </Menu.Popup>
+                        </Menu.Positioner>
+                      </Menu.Portal>
+                    </Menu.Root>
 
                     {pub.url !== '#' ? (
                       <a

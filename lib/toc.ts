@@ -2,6 +2,7 @@ export interface TocItem {
   id: string;
   text: string;
   level: number;
+  line?: number;
 }
 
 /**
@@ -51,6 +52,7 @@ export function extractHeadings(markdown: string): TocItem[] {
           id: '',
           text,
           level,
+          line: i + 1,
         });
       }
     }
