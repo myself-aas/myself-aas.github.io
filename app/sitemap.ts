@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/seo';
 import { PAGE_LIST } from '@/lib/content/pages';
 import { getAllThoughts } from '@/lib/thoughts';
 
-// Static export: emitted as /me/sitemap.xml at build time.
+// Static export: emitted as /myself-aas/sitemap.xml at build time.
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {

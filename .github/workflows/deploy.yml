@@ -27,8 +27,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # The project site is served from /me (myself-aas.github.io/me/).
-          NEXT_PUBLIC_BASE_PATH: "/me"
+          # The project site is served from /myself-aas (myself-aas.github.io/myself-aas/).
+          NEXT_PUBLIC_BASE_PATH: "/myself-aas"
           # Optional. Public reads need no token; this only raises ORCID's rate limit.
           ORCID_ACCESS_TOKEN: ${{ secrets.ORCID_ACCESS_TOKEN }}
           # Optional. Repository variable: a JSON-accepting webhook the
